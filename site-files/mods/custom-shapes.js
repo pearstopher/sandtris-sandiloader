@@ -109,9 +109,9 @@ function GetManifest() {
         name: "Custom Shapes",
         description: "Draw your own 4-cell shapes on a 4x4 grid. They spawn alongside the standard shapes.",
         author: "me",
-        websiteURL: "",
+        websiteURL: "https://github.com/pearstopher/sandtris-sandiloader",
         takeToWebsite: false,
-        imageURL: "",
+        imageURL: "favicon.png",
         modVersion: [1, 0, 0],
         uuid: "5b8e2c71-3d94-4a0f-8c16-e7a4b9d20f35",
     }
@@ -132,7 +132,9 @@ function RunMod() {
 
     const el = (tag, css, text) => {
         const e = doc.createElement(tag)
-        if (css) e.style.cssText = css
+        // The site styles every button for the game's menus, so set ours explicitly.
+        const base = tag === "button" ? "background:#444;color:#fff;font:12px sans-serif;text-shadow:none;border:1px solid #888;border-radius:3px;padding:4px 8px;margin:2px;width:auto;height:auto;cursor:pointer;" : ""
+        if (base || css) e.style.cssText = base + (css || "")
         if (text) e.textContent = text
         return e
     }
