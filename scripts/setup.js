@@ -6,6 +6,7 @@ const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
 const { applyPatches } = require("./lib/patch");
+const { buildInfoScript } = require("./lib/buildinfo");
 const patches = require("../patches");
 
 const REPO = "https://github.com/minidogg/sandtris-sandiloader.git";
@@ -53,6 +54,10 @@ function main() {
   }
   const patched = applyPatches(files, patches);
   for (const f of touched) fs.writeFileSync(path.join(site, f), patched[f]);
+
+  const version = require("../package.json").version || "0.0.0";
+  const builtAt = new Date().toISOString();
+  fs.writeFileSync(path.join(site, "build-info.js"), buildInfoScript({ version, commit: COMMIT, builtAt }));
 
   console.log(`Built build/site from ${COMMIT.slice(0, 7)} (${listFiles(site).length} files, ${patches.length} patches).`);
   console.log("Serve it with: npm run serve   (then open http://localhost:8000/)");

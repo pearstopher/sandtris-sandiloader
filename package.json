@@ -1,5 +1,6 @@
 {
   "name": "sandtris-sandiloader-setup",
+  "version": "0.1.0",
   "private": true,
   "description": "Setup script that builds a local copy of Sandiloader with our changes",
   "scripts": {
