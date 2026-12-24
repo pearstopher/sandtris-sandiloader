@@ -43,14 +43,6 @@ test("load copes with missing or broken data", () => {
 // ---- Shared top 10 (#15), with a fake server ----
 const reply = (status, body) => ({ ok: status >= 200 && status < 300, status, json: async () => body });
 
-test("qualifies: any score while the list is short, otherwise it must beat the 10th", () => {
-  const full = Array.from({ length: 10 }, (_, i) => ({ score: 100 - i }));
-  assert.strictEqual(top10.qualifies([], 5), true);
-  assert.strictEqual(top10.qualifies(full, 92), true);
-  assert.strictEqual(top10.qualifies(full, 91), false);
-  assert.strictEqual(top10.qualifies(full, 0), false);
-});
-
 test("cleanName trims, drops control characters and cuts to 16", () => {
   assert.strictEqual(top10.cleanName("  Ann\n\tLee "), "Ann Lee");
   assert.strictEqual(top10.cleanName("x".repeat(40)).length, 16);
@@ -108,15 +100,16 @@ test("fetchShared reads the weekly board and whether it is this week's", async (
   assert.strictEqual(data.weeklyCurrent, false);
 });
 
-test("qualifiesAny: a low score still makes this week's board, and any score makes a new week's", () => {
-  const full = (top) => Array.from({ length: 10 }, (_, i) => ({ score: top - i }));
-  const data = { scores: full(1000), weekly: full(100), weeklyCurrent: true };
-  assert.strictEqual(top10.qualifiesAny(data, 91), false); // beats neither tenth place
-  assert.strictEqual(top10.qualifiesAny(data, 92), true); // beats the weekly tenth only
-  assert.strictEqual(top10.qualifiesAny({ ...data, weekly: full(1) }, 992), true); // all-time only
-  assert.strictEqual(top10.qualifiesAny({ ...data, weekly: [], weeklyCurrent: true }, 5), true);
-  // Last week's full board does not block a low score in a new week.
-  assert.strictEqual(top10.qualifiesAny({ ...data, weekly: full(100000), weeklyCurrent: false }, 5), true);
-  assert.strictEqual(top10.qualifiesAny({ ...data, weeklyCurrent: false }, 0), false);
-  assert.strictEqual(top10.qualifiesAny(null, 50), false);
+// ---- Game-over submit (#80) ----
+test("blockedReason: mods and zero scores cannot be submitted", () => {
+  assert.match(top10.blockedReason(true, 50), /mod/);
+  assert.match(top10.blockedReason(false, 0), /0/);
+  assert.strictEqual(top10.blockedReason(false, 1), "");
+});
+
+test("failureMessage explains why a submit failed", async () => {
+  assert.strictEqual(top10.failureMessage(new Error("x"), "  "), "Enter a name.");
+  assert.match(top10.failureMessage(new Error("x"), "Ann"), /Could not send/);
+  const err = await top10.submitShared(async () => reply(429, {}), "api", { name: "A", score: 1, lines: 0 }).catch((e) => e);
+  assert.match(top10.failureMessage(err, "A"), /Too many/);
 });

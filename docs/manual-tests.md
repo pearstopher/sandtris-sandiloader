@@ -129,13 +129,13 @@ Ignore "Reload to apply" and refresh steps for mods elsewhere in this file.
 
 ## Shared top 10 (#15)
 The PHP endpoint cannot run with `npm run serve`; test it on the live site after `npm run deploy` (or with `php -S localhost:8000 -t build/site` if PHP is installed).
-1. Open the game. The side panel has two tabs, "Yours" and "Everyone". "Everyone" shows the shared list (empty at first).
+1. Open the game. The side panel has the tabs Yours, All time and Weekly. All time shows the shared list (empty at first). There is no empty grey bar under the list (#80).
 2. Open `<site>/api/scores.php` in the browser: it shows `{"scores":[...]}`. Open `<site>/api/data/scores.sqlite`: it must be refused (403/404), never downloaded.
-3. Finish a game with a score above 0. The panel switches to "Everyone" and asks for a name (no browser popup). Typing letters, including P, does not move or pause anything.
-4. Enter a name and Submit: the shared list shows it. Reload: it is still there. "Yours" also lists the score.
-5. Submit again within 15 seconds: it fails with "Could not send" and the personal list is unaffected.
-6. Play until a score would not make the shared top 10: no name box appears.
-7. Block the endpoint (rename `api/scores.php` on the server, or go offline), reload and finish a game: "Everyone" says "Shared top 10 unavailable.", "Yours" still records the score. Restore the file.
+3. Finish a game with a score above 0. The game-over screen has the SUBMIT YOUR SCORE name box and Submit button (the sidebar has no name form). Typing letters in the box, including P and space, does not move or pause anything (#80).
+4. Enter a name and Submit: it says the score was submitted, and the All time and Weekly tabs list it straight away. Reload: it is still there. "Yours" also lists the score.
+5. Press Submit again in the same game: nothing more is sent. Start a new game and submit within 15 seconds of the last one: it says "Too many scores sent".
+6. Submit with an empty name: it says "Enter a name." Any score above 0 may be submitted; only the top 10 are listed.
+7. Block the endpoint (rename `api/scores.php` on the server, or go offline), reload and finish a game: the boards say "Shared top 10 unavailable.", Submit says "Could not send your score", "Yours" still records the score. Restore the file.
 8. Remove any test scores from the live database afterwards.
 9. After another `npm run deploy`, the scores from step 4 are still there (deploy never touches the database).
 
@@ -143,7 +143,7 @@ The PHP endpoint cannot run with `npm run serve`; test it on the live site after
 Test on the live site after `npm run deploy`. Remove any test scores afterwards.
 1. The side panel has three tabs: Yours, All time, Weekly. Each shows a top 10; Yours is unchanged. `<site>/api/scores.php` shows `scores`, `weekly` and `weeklyCurrent`.
 2. After deploying, the scores that were there before are still in All time.
-3. Finish a game that makes the weekly top 10 but not the all-time one: a name is asked, and after Submit it shows in Weekly.
+3. Finish a game that makes the weekly top 10 but not the all-time one and submit it: it shows in Weekly.
 4. In a new week (after Monday 00:00 UTC), the first submitted score, even a low one, is accepted, and Weekly then shows only it. All time keeps the old scores. If nobody plays for a week, Weekly keeps showing the last played week's board until someone submits.
 
 ## Custom colors mod (#61)
@@ -168,9 +168,9 @@ Test on the live site after `npm run deploy`. Remove any test scores afterwards.
 4. No box needs scrolling to read its text.
 
 ## Modded games stay off the leaderboards (#64)
-1. With all mods off, finish a game: it is added to Yours, and Everyone asks for a name if it qualifies.
+1. With all mods off, finish a game: it is added to Yours, and the game-over form can submit it.
 2. Press Mods: a note says playing with any mod on disables the leaderboards.
-3. Switch a mod on (the game reloads) and finish a game: nothing is added to Yours, no name is asked.
+3. Switch a mod on (the game reloads) and finish a game: nothing is added to Yours, and Submit is not sent: the form says scores cannot be submitted when a mod is on.
 4. Switch the mod off again (game reloads) and finish a game: scores are recorded again.
 
 ## Title is SANDTRIS+ (#67)
