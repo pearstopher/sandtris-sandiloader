@@ -4,7 +4,8 @@
 
 /**
  * Apply one patch to a file's text.
- * A patch is { file, find, replace, description? }. `find` must occur exactly once.
+ * A patch is { file, find, until?, replace, description? }. `find` must occur exactly once.
+ * With `until`, everything from `find` through the next `until` is replaced.
  * Throws a clear Error if it does not (upstream changed, or the patch was already applied).
  */
 function applyPatch(text, patch) {
@@ -16,7 +17,15 @@ function applyPatch(text, patch) {
   if (text.indexOf(patch.find, first + 1) !== -1) {
     throw new Error(`Patch "${label}" is ambiguous in ${patch.file}: text to replace occurs more than once.`);
   }
-  return text.slice(0, first) + patch.replace + text.slice(first + patch.find.length);
+  let end = first + patch.find.length;
+  if (patch.until !== undefined) {
+    const stop = text.indexOf(patch.until, end);
+    if (stop === -1) {
+      throw new Error(`Patch "${label}" no longer applies to ${patch.file}: end of the range not found.`);
+    }
+    end = stop + patch.until.length;
+  }
+  return text.slice(0, first) + patch.replace + text.slice(end);
 }
 
 /**

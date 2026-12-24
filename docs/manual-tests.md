@@ -22,6 +22,12 @@ Results:
 4. Open the mod browser from the game: the list and font load.
 5. The top 10 keeps a score across a refresh.
 
+## In-page dialogs (#32)
+1. Delete a mod: an in-page Yes/No dialog appears. No keeps it, Yes removes it.
+2. Add a mod you already have: an in-page dialog asks to replace it.
+3. Finish a game and press share: the message appears in the page.
+4. At no point does the browser show its own popup.
+
 ## Setup script (#1)
 1. Run `npm run setup`. Expect "Built build/site from 712ec35 ...".
 2. Run `npm run serve` and open http://localhost:8000/. The Sandiloader page loads.
