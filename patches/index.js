@@ -23,12 +23,6 @@ module.exports = [
     description: "Keep interalApi.mods pointing at the current list so every added mod is saved (#9)",
   },
   {
-    file: "loader/addModEl.js",
-    find: "let modIndex =  mods.findIndex(e=>e.uuid==mod.uuid)",
-    replace: "const mods = interalApi.mods\n        let modIndex =  mods.findIndex(e=>e.uuid==mod.uuid)",
-    description: "Delete handler reads the current mod list, not a stale one (#9)",
-  },
-  {
     file: "loader/isdev.js",
     find: 'typeof(localStorage.getItem("dev"))!="undefined"',
     replace: 'localStorage.getItem("dev")!==null',
@@ -123,31 +117,6 @@ module.exports = [
     file: "main.html",
     find: "<script src=\"hammer.min.js\"></script>",
     replace: "<script src=\"dialogs.js\"></script>\n\t<script src=\"hammer.min.js\"></script>",
-    description: "In-page dialog instead of a browser popup (#32)",
-  },
-  {
-    file: "loader/addModEl.js",
-    find: "deleteButton.onclick = ()=>{",
-    replace: "deleteButton.onclick = async ()=>{",
-    description: "In-page dialog instead of a browser popup (#32)",
-  },
-  {
-    file: "loader/addModEl.js",
-    find: "let confirmDelete = ModApi.prompt(",
-    until: "===\"yes\"",
-    replace: "let confirmDelete = await Dialogs.confirm(\"Delete \" + mod.name + \" v\" + mod.version.join(\".\") + \"?\")",
-    description: "In-page dialog instead of a browser popup (#32)",
-  },
-  {
-    file: "loader/addModEl.js",
-    find: "ModApi.alert(\"Deleted the mod!\")",
-    replace: "Dialogs.info(\"Deleted the mod!\")",
-    description: "In-page dialog instead of a browser popup (#32)",
-  },
-  {
-    file: "loader/addModEl.js",
-    find: "ModApi.alert(\"Canceled mod deletion!\")",
-    replace: "",
     description: "In-page dialog instead of a browser popup (#32)",
   },
   {
@@ -265,7 +234,7 @@ module.exports = [
   {
     file: "main.html",
     find: "<script src=\"top10.js\"></script>",
-    replace: "<script src=\"mod-picker.js\"></script>\n\t<script src=\"top10.js\"></script>",
+    replace: "<script src=\"mod-list.js\"></script>\n\t<script src=\"top10.js\"></script>",
     description: "Add mods from an in-game list (#33)",
   },
   {
@@ -311,5 +280,17 @@ module.exports = [
     find: "_0x13cedf < 4",
     replace: "_0x13cedf < blockType[this.type][this.rot].length / 2",
     description: "Shapes can have any number of squares (#40)",
+  },
+  {
+    file: "main.html",
+    find: "id=\"addModButton\">Add Mod</button>",
+    replace: "id=\"addModButton\" style=\"display:none\">Add Mod</button>",
+    description: "One mod list (#50)",
+  },
+  {
+    file: "loader/registerMod.js",
+    find: "\"._MODITEM_\"+dupeMod.uuid).remove()",
+    replace: "\"._MODITEM_\"+dupeMod.uuid)?.remove()",
+    description: "One mod list (#50)",
   },
 ];
