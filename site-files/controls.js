@@ -72,5 +72,22 @@
         if (await Dialogs.confirm("Delete all mods?")) changeMods(() => [])
     })
 
-    sidebar.prepend(section("GAME", pause, restart, fullscreen), section("MODS", disable, remove, note))
+    // Mute (#46): p5's master volume, so the sliders' own volumes are untouched and come back on unmute.
+    let muted = Mute.load(localStorage)
+    const applyMute = () => {
+        if (typeof window.masterVolume === "function") window.masterVolume(Mute.masterVolume(muted))
+        muteButton.textContent = muted ? "Unmute" : "Mute"
+    }
+    const muteButton = button("bluebutton", "Mute", () => {
+        muted = !muted
+        Mute.save(localStorage, muted)
+        applyMute()
+    })
+    // The sound library may not be ready yet at load; apply the saved choice once it is.
+    const waitForSound = setInterval(() => {
+        if (typeof window.masterVolume === "function") { clearInterval(waitForSound); applyMute() }
+    }, 200)
+    applyMute()
+
+    sidebar.prepend(section("GAME", pause, restart, muteButton, fullscreen), section("MODS", disable, remove, note))
 })()

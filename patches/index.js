@@ -297,7 +297,7 @@ module.exports = [
   {
     file: "main.html",
     find: "<script src=\"top10.js\"></script>",
-    replace: "<script src=\"controls.js\"></script>\n\t<script src=\"top10.js\"></script>",
+    replace: "<script src=\"mute.js\"></script>\n\t<script src=\"controls.js\"></script>\n\t<script src=\"top10.js\"></script>",
     description: "Sidebar controls; loaded before any mod (#38)",
   },
   {
