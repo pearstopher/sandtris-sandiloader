@@ -53,3 +53,11 @@ Results:
 5. Press and release the Up arrow. Say whether `[probe] keyReleased fired` (patched in) and `[probe] DOM keyup` both appear.
 6. Play on: report whether the extra flat shape ever appears.
 7. Report the results so they can be added to docs/research-notes.md, then delete the mod.
+
+## Speed and scatter mod (#12)
+1. Run `npm run setup`, `npm run serve`, open http://localhost:8000/ with the console open. Add the mod by URL: http://localhost:8000/mods/speed-scatter.js. Refresh and start a game. The console shows `[speed-scatter] loaded`.
+2. Tap Up quickly (under 200 ms): the block spins once when you release, not when you press.
+3. Hold Up for a second: the block falls slower while held; on release it does not spin.
+4. Hold Down: the block falls faster. Watch the sand: grains slide sideways more often than at normal speed; while Up is held there is no extra scatter.
+5. Left/Right still move, P still pauses. Switch tab/window while holding a key: speed returns to normal.
+6. Delete the mod and refresh: Up spins on press and the game behaves as before.
