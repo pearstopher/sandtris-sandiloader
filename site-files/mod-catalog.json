@@ -26,6 +26,19 @@
     "url": "https://github.com/pearstopher"
   },
   {
+    "file": "mods/custom-colors.js",
+    "uuid": "a7f3d915-2c68-4e0b-b1d4-9c5e83a60f27",
+    "name": "Custom Colors",
+    "description": "Choose how many block colors there are (1 to 10) and pick each one.",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "author": "Christopher Snow",
+    "url": "https://github.com/pearstopher"
+  },
+  {
     "file": "modBrowser/data/staticpowder.js",
     "uuid": "cc06b6f2-6a46-4299-bc13-aa6a1cfc90e9",
     "name": "Static Powder",
