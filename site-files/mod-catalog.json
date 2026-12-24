@@ -1,0 +1,26 @@
+[
+  {
+    "file": "mods/speed-scatter.js",
+    "uuid": "c2d1f0a4-7a3e-4f6b-9b52-5e8a1d3c7f90",
+    "name": "Speed and Scatter",
+    "description": "Hold Up to slow the fall, tap Up to spin, Down to speed up. Faster means more scatter."
+  },
+  {
+    "file": "mods/custom-shapes.js",
+    "uuid": "5b8e2c71-3d94-4a0f-8c16-e7a4b9d20f35",
+    "name": "Custom Shapes",
+    "description": "Draw your own 4-cell shapes. They appear alongside the standard ones."
+  },
+  {
+    "file": "modBrowser/data/staticpowder.js",
+    "uuid": "cc06b6f2-6a46-4299-bc13-aa6a1cfc90e9",
+    "name": "Static Powder",
+    "description": "Sand does not slide sideways. By minidogg."
+  },
+  {
+    "file": "modBrowser/data/morecolors.js",
+    "uuid": "e91a2d46-370b-47ca-9e31-bba33ff23784",
+    "name": "More Colors",
+    "description": "Adds more block colors. From Sandiloader."
+  }
+]

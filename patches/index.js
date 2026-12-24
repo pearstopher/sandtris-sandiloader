@@ -197,12 +197,6 @@ module.exports = [
   {
     file: "loader/modloader.js",
     find: "let urlPrompt = prompt(\"Mod URL\")",
-    replace: "let urlPrompt = await Dialogs.ask(\"Mod URL\")",
-    description: "In-page dialog instead of a browser popup (#32)",
-  },
-  {
-    file: "loader/modloader.js",
-    find: "alert(\"Cancelled adding mod\")",
     replace: "",
     description: "In-page dialog instead of a browser popup (#32)",
   },
@@ -247,5 +241,36 @@ module.exports = [
     find: "return alert(...args)",
     replace: "return Dialogs.info(args[0])",
     description: "In-page dialog instead of a browser popup (#32)",
+  },
+  {
+    file: "loader/modloader.js",
+    find: "if(urlPrompt==null){",
+    until: "alert(\"Cancelled adding mod\")",
+    replace: "if(false){",
+    description: "Add mods from an in-game list (#33)",
+  },
+  {
+    file: "loader/modloader.js",
+    find: "addModButton.addEventListener(\"click\", async()=>{",
+    replace: "window.addModFromUrl = (async(urlPrompt)=>{",
+    description: "Add mods from an in-game list (#33)",
+  },
+  {
+    file: "main.html",
+    find: "id=\"openModBrowser\">Mod Browser</button>",
+    replace: "id=\"openModBrowser\" style=\"display:none\">Mod Browser</button>",
+    description: "Add mods from an in-game list (#33)",
+  },
+  {
+    file: "main.html",
+    find: "<script src=\"top10.js\"></script>",
+    replace: "<script src=\"mod-picker.js\"></script>\n\t<script src=\"top10.js\"></script>",
+    description: "Add mods from an in-game list (#33)",
+  },
+  {
+    file: "loader/modloader.js",
+    find: "Object.freeze(mods)",
+    replace: "Object.freeze([...mods])",
+    description: "Lock a copy of the mod list, so more mods can be added without a refresh (#33)",
   },
 ];

@@ -28,6 +28,12 @@ Results:
 3. Finish a game and press share: the message appears in the page.
 4. At no point does the browser show its own popup.
 
+## Mod list (#33)
+1. Open Mods, then Add Mod: a list appears in the page with four mods.
+2. Add Speed and Scatter and Custom Shapes: each is marked Added.
+3. Press Reload to apply: both are in the mod list and take effect.
+4. Paste a mod link into the box and press Add link: it is added.
+
 ## Setup script (#1)
 1. Run `npm run setup`. Expect "Built build/site from 712ec35 ...".
 2. Run `npm run serve` and open http://localhost:8000/. The Sandiloader page loads.
