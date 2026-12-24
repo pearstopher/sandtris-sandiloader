@@ -1,0 +1,10 @@
+{
+  "name": "sandtris-sandiloader-setup",
+  "private": true,
+  "description": "Setup script that builds a local copy of Sandiloader with our changes",
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "serve": "python -m http.server 8000 --directory build/site",
+    "test": "node --test tests/"
+  }
+}
