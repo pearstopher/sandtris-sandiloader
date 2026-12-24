@@ -299,4 +299,16 @@ module.exports = [
     replace: "class=\"greenbutton shortButton\" onClick=\"toggleModMenu()\">Done</button>",
     description: "One Done button closes the Mods screen (#54)",
   },
+  {
+    file: "main.html",
+    find: "<title>SANDTRIS</title>",
+    replace: "<title>SANDTRIS+</title>",
+    description: "Title is SANDTRIS+ (#67)",
+  },
+  {
+    file: "main.html",
+    find: ">SANDTRIS SANDILOADER</h1>",
+    replace: ">SANDTRIS+</h1>",
+    description: "Page heading is SANDTRIS+ (#67)",
+  },
 ];

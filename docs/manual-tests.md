@@ -172,3 +172,8 @@ Test on the live site after `npm run deploy`. Remove any test scores afterwards.
 2. Press Mods: a note says playing with any mod on disables the leaderboards.
 3. Switch a mod on (the game reloads) and finish a game: nothing is added to Yours, no name is asked.
 4. Switch the mod off again (game reloads) and finish a game: scores are recorded again.
+
+## Title is SANDTRIS+ (#67)
+1. Open the game: the browser tab title and the big heading at the top both read SANDTRIS+.
+2. The animated logo on the start and About screens still reads SANDTRIS.
+3. The address, credits and your saved scores and mods are unchanged.
