@@ -2,10 +2,40 @@
 
 Personal fixes and mods for [Sandiloader](https://github.com/minidogg/sandtris-sandiloader), a mod loader for [Sandtris](https://sandtris.com) by [Franco Miranda](https://francomiranda.com/).
 
-This repo contains only its own code and notes, not the game or the loader.
+Play it at https://pearstopher.com/sandtris/
+
+This repo contains only its own code and notes, not the game or the loader. To build or run it yourself, see [DEVELOPMENT.md](DEVELOPMENT.md).
+
+## How to play
+
+Sandtris is Tetris where landed blocks turn into sand that piles up and slides. Clear lines of one colour to score.
+
+1. Open the page and press Start.
+2. Left and right arrows move the block. Up spins it. Down makes it fall faster.
+3. P (or the Pause button in the left sidebar) pauses. Restart asks first, then begins a new game.
+4. The left sidebar also has Fullscreen, the mod controls and the credits.
+
+## Mods
+
+Mods change the game. Open **Mods** in the left sidebar, then **Add Mod**.
+
+- Pick a mod from the list. Mods you already have are marked Added.
+- Or paste a mod link into the box and press **Add link**.
+- Press **Reload to apply** when you're done. Mods are kept between visits.
+- You can switch all mods off or delete them (all of them, if you like) from the same sidebar. Opening the address with `?disable-mods` starts the game with every mod off.
+
+Mods in the list:
+
+- **Speed and Scatter**: Up and Down arrows change how fast blocks fall. A quick tap of Up still spins the block (when you let go). Holding Up slows the fall and does not spin. Holding Down speeds it up. The faster the fall, the more the sand scatters sideways.
+- **Custom Shapes**: adds a Shapes button. Click cells on a 4x4 grid to draw a shape of any size (1 to 16 squares), then Save. Your shapes turn up among the normal ones and can be removed from the same dialog.
+
+## Leaderboards
+
+The side panel has two tabs.
+
+- **Yours** is your personal top 10. It's saved in your browser, best score first, and keeps up to 10 games. It works offline, but clearing your browser's site data erases it.
+- **Everyone** is the shared top 10 from all players. When a game ends with a score that makes the list, you're asked for a name and can Submit it. You can submit once every 15 seconds. If the shared list can't be reached, it says so, and your personal top 10 still records the score.
 
 ## License
 
 This repo's own code is licensed under the [AGPL-3.0](LICENSE), the same as Sandiloader. The license covers only the code in this repo. It does not cover Sandtris or Sandiloader, which belong to their authors.
-
-**Status:** just started; nothing to install yet. See the issues for progress.
