@@ -9,4 +9,11 @@ module.exports = [
     replace: '<script src="build-info.js"></script>\n\t<script src="hammer.min.js"></script>',
     description: "Log the build on startup (#6)",
   },
+  {
+    file: "loader/modloader.js",
+    find: "OutsideContextEval(sketchJs)",
+    replace:
+      'OutsideContextEval(sketchJs);\nif (document.readyState === "complete" && !p5.instance) new p5()',
+    description: "Start p5 if sketch.js loaded after p5 looked for setup/draw (#8)",
+  },
 ];
