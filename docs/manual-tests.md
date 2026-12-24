@@ -121,3 +121,9 @@ The PHP endpoint cannot run with `npm run serve`; test it on the live site after
 7. Block the endpoint (rename `api/scores.php` on the server, or go offline), reload and finish a game: "Everyone" says "Shared top 10 unavailable.", "Yours" still records the score. Restore the file.
 8. Remove any test scores from the live database afterwards.
 9. After another `npm run deploy`, the scores from step 4 are still there (deploy never touches the database).
+
+## Mute button (#46)
+1. Start a game with music playing. Press Mute in the left sidebar: music and effects stop, the button says Unmute.
+2. Press Unmute: music and effects come back at the volumes the sliders show.
+3. Mute, then reload the page: it is still muted and the button says Unmute.
+4. After pressing the button, space and arrows do not press it again.
