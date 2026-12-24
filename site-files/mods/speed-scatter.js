@@ -149,8 +149,8 @@ function GetManifest() {
     return {
         name: "Speed and Scatter",
         description: "Hold up to slow the fall, tap up to spin, down to speed up. Fast blocks splash, slow ones clump.",
-        author: "me",
-        websiteURL: "https://github.com/pearstopher/sandtris-sandiloader",
+        author: "Christopher Snow",
+        websiteURL: "https://github.com/pearstopher",
         takeToWebsite: false,
         imageURL: "favicon.png",
         modVersion: [1, 1, 0],

@@ -143,3 +143,9 @@ The PHP endpoint cannot run with `npm run serve`; test it on the live site after
 2. Press Unmute: music and effects come back at the volumes the sliders show.
 3. Mute, then reload the page: it is still muted and the button says Unmute.
 4. After pressing the button, space and arrows do not press it again.
+
+## Mod attribution (#60)
+1. Open the Mods screen. Static Powder and More Colors say "By minidogg" with a link to the Sandiloader repo.
+2. Speed and Scatter and Custom Shapes say "By Christopher Snow" with a link to https://github.com/pearstopher.
+3. Add a mod by link whose manifest has an author and a web link: it shows the author as a link. With no link it shows the name as plain text.
+4. No box needs scrolling to read its text.
