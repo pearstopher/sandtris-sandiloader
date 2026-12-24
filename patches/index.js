@@ -341,4 +341,16 @@ module.exports = [
     replace: '<script src="mobile.js"></script>\n\t<script src="mobile-pad.js"></script>',
     description: "Mobile button pad under the game box (#85)",
   },
+  {
+    file: "main.html",
+    find: '<script src="controls.js"></script>',
+    replace: '<script src="controls.js"></script>\n\t<script src="mobile-panels.js"></script>',
+    description: "Mobile buttons and full-screen panels (#86)",
+  },
+  {
+    file: "main.html",
+    find: '<table style="font-size: 12px">',
+    replace: '<p class="phonehint">On a phone, use the buttons under the game.</p>\n\t\t\t<table class="kbtable" style="font-size: 12px">',
+    description: "About screen: a line about the phone buttons, keyboard table hidden on phones (#86)",
+  },
 ];

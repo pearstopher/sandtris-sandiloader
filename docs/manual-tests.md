@@ -202,3 +202,15 @@ On a phone (or a browser window 610px wide or less, with touch):
 5. Long-press, double-tap and drag on the pad: no text selection, menu, zoom or page scroll.
 6. With the Speed and Scatter mod on: tap up rotates; holding up slows the block without rotating.
 7. Tap pad buttons on the start, pause and game over screens: nothing breaks.
+
+## Phone buttons, panels and dialogs (#86)
+Use a phone (or desktop browser device mode at 390x844 and 375x550). Open the live page.
+1. Under the arrow pad there are four buttons: Pause, Restart, Leaderboard, Credits. On a short screen, scroll down to reach them.
+2. Start a game. Pause pauses and shows the pause screen; Pause again resumes. Restart asks Yes/No; the dialog fits and both buttons are tappable.
+3. Leaderboard (during a game): the game pauses, a full-screen panel opens. Yours, All time and Weekly work, the list scrolls, Close returns to the game (still paused; press Resume).
+4. Credits: full-screen panel with the three links and Disable mods. Fullscreen shows only where the browser supports it (not on iPhone Safari). Close returns.
+5. Let the game end. Tap the name box: the keyboard opens and the page does not zoom. Enter a name, Submit. The result message is readable. Open Leaderboard > All time: the score is there.
+6. Start screen > Mods: a full-screen scrollable list at normal text size. On/Off, Add link, Delete and Done all work. Done returns to the start screen.
+7. Start screen > About: it says to use the buttons under the game, and no keyboard table.
+8. With Custom Shapes and Custom Colors on: their Shapes and Colors buttons sit below the button row, not over the title or the game. Open each: it fits the screen width.
+9. On a desktop browser at full width nothing looks different from before.

@@ -112,7 +112,7 @@ function GetManifest() {
         websiteURL: "https://github.com/pearstopher",
         takeToWebsite: false,
         imageURL: "favicon.png",
-        modVersion: [1, 1, 0],
+        modVersion: [1, 1, 1],
         uuid: "5b8e2c71-3d94-4a0f-8c16-e7a4b9d20f35",
     }
 }
@@ -139,6 +139,7 @@ function RunMod() {
         return e
     }
     const panel = el("div", "position:fixed;top:8px;right:8px;z-index:9999;background:#222;color:#eee;font:12px sans-serif;padding:6px;border:1px solid #666;")
+    panel.className = "modpanel" // phones lay it out in the page (#86)
     const toggle = el("button", "display:block;", "Shapes")
     const body = el("div", "display:none;margin-top:6px;")
     const message = el("div", "min-height:1.2em;color:#fc6;")

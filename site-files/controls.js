@@ -53,6 +53,11 @@
         window.startGame()
     })
 
+    pause.id = "pausebutton"
+    restart.id = "restartbutton"
+    // The phone buttons and panels (#86) use these.
+    window.SandtrisControls = { inGame, setPaused }
+
     // A plain link (#52): index.html switches every mod off before loading the game, so it works
     // even when a mod has broken this page.
     const disable = document.createElement("a")

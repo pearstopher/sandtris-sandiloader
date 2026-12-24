@@ -88,3 +88,49 @@ test("releaseAll lets go of everything and ignores unknown touches (#85)", () =>
 test("the pad script is added to the game page (#85)", () => {
   assert.ok(patches.some((p) => /#85/.test(p.description) && /mobile-pad\.js/.test(p.replace)));
 });
+
+const { createPanels, PANELS } = require("../site-files/mobile-panels.js");
+const { pageHeight, BAR_HEIGHT } = require("../site-files/mobile.js");
+
+test("page height is the scaled box and pad plus the unscaled button row (#86)", () => {
+  assert.strictEqual(pageHeight(650, 1), 650 + 192 + BAR_HEIGHT);
+  assert.strictEqual(pageHeight(650, 0.5), (650 + 192) * 0.5 + BAR_HEIGHT);
+});
+
+test("opening a panel pauses the game and shows it; Close hides it (#86)", () => {
+  const shown = [];
+  let pauses = 0;
+  const panels = createPanels((n) => shown.push(n), () => pauses++);
+  panels.open("board");
+  assert.strictEqual(panels.current(), "board");
+  assert.strictEqual(pauses, 1);
+  panels.close();
+  assert.strictEqual(panels.current(), null);
+  panels.close();
+  assert.deepStrictEqual(shown, ["board", null]);
+});
+
+test("only known panels open, and one at a time (#86)", () => {
+  const shown = [];
+  const panels = createPanels((n) => shown.push(n), () => {});
+  panels.open("nonsense");
+  assert.strictEqual(panels.current(), null);
+  panels.open("credits");
+  panels.open("credits");
+  panels.open("board");
+  assert.deepStrictEqual(shown, ["credits", "board"]);
+  assert.deepStrictEqual(Object.keys(PANELS).sort(), ["board", "credits"]);
+});
+
+test("mobile panels, About hint and phone mod panels are wired up (#86)", () => {
+  const mine = patches.filter((p) => /#86/.test(p.description));
+  assert.ok(mine.some((p) => /mobile-panels\.js/.test(p.replace)));
+  assert.ok(mine.some((p) => /phonehint/.test(p.replace) && /kbtable/.test(p.replace)));
+  const css = fs.readFileSync(path.join(__dirname, "..", "site-files", "mobile.css"), "utf8");
+  assert.match(css, /#mobilebar/);
+  assert.match(css, /\.modpanel/);
+  for (const f of ["custom-shapes", "custom-colors"]) {
+    const src = fs.readFileSync(path.join(__dirname, "..", "site-files", "mods", f + ".js"), "utf8");
+    assert.match(src, /className = "modpanel"/);
+  }
+});
