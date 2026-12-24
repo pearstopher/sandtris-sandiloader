@@ -51,6 +51,10 @@ Results:
 2. Restart asks first. No carries on; Yes starts a new game.
 3. After clicking either, space and arrows do not press the button again.
 
+## Shapes of any size (#40)
+1. Mods, Add Mod: Custom Shapes shows Update if you added it before. Press it, then Reload to apply.
+2. Save a shape with 1 square and one with 7 or more. Both appear in play, move, spin, land and turn to sand.
+
 ## Setup script (#1)
 1. Run `npm run setup`. Expect "Built build/site from 712ec35 ...".
 2. Run `npm run serve` and open http://localhost:8000/. The Sandiloader page loads.

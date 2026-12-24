@@ -6,9 +6,13 @@ const m = require("../site-files/mods/custom-shapes.js");
 // Standard "J"-like sample: three in a row plus one above the left end.
 const L = [[0, 1], [0, 2], [1, 2], [2, 2]];
 
-test("validateShape needs exactly 4 distinct cells inside the grid", () => {
+test("validateShape takes 1 to 16 distinct cells inside the grid (#40)", () => {
   assert.strictEqual(m.validateShape(L), null);
-  assert.ok(m.validateShape([[0, 0]]));
+  assert.strictEqual(m.validateShape([[0, 0]]), null);
+  const all = Array.from({ length: 16 }, (_, i) => [i % 4, Math.floor(i / 4)]);
+  assert.strictEqual(m.validateShape(all), null);
+  assert.strictEqual(m.toGameShape(all).rotations[1].length, 32);
+  assert.ok(m.validateShape([]));
   assert.ok(m.validateShape([[0, 0], [0, 0], [1, 0], [2, 0]]));
   assert.ok(m.validateShape([[0, 0], [1, 0], [2, 0], [4, 0]]));
   assert.ok(m.validateShape("nope"));
@@ -47,7 +51,7 @@ test("addShape rejects invalid and duplicate shapes", () => {
   r = m.addShape(r.shapes, [...L].reverse());
   assert.strictEqual(r.error, "Already saved.");
   assert.strictEqual(r.shapes.length, 1);
-  assert.ok(m.addShape(r.shapes, [[0, 0]]).error);
+  assert.ok(m.addShape(r.shapes, []).error);
 });
 
 test("save, load and remove through storage", () => {

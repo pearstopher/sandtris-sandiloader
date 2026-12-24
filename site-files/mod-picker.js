@@ -1,6 +1,6 @@
 // The "Add Mod" list (#33): our mods and Sandiloader's, plus a box for any other link.
 (function () {
-    const installed = () => new Set((JSON.parse(localStorage.getItem("mods")) || []).filter(Boolean).map(m => m.uuid))
+    const installed = () => new Map((JSON.parse(localStorage.getItem("mods")) || []).filter(Boolean).map(m => [m.uuid, String(m.version)]))
 
     function make(tag, css, text) {
         const e = document.createElement(tag)
@@ -35,8 +35,11 @@
                 const row = make("div", "display:flex;align-items:center;gap:10px;background:#2e2e2e;padding:8px;margin:6px 0;text-align:left;")
                 const info = make("div", "flex:1;")
                 info.append(make("div", "", mod.name), make("div", "font-size:11px;color:#aaa;", mod.description))
-                const add = button("greenbutton", have.has(mod.uuid) ? "Added" : "Add", () => addFrom(mod.file))
-                add.disabled = have.has(mod.uuid)
+                // Installed mods are saved copies, so offer to replace one that is out of date.
+                const outdated = have.has(mod.uuid) && mod.version && have.get(mod.uuid) !== String(mod.version)
+                const label = outdated ? "Update" : have.has(mod.uuid) ? "Added" : "Add"
+                const add = button("greenbutton", label, () => addFrom(mod.file))
+                add.disabled = label === "Added"
                 if (add.disabled) add.style.opacity = "0.5"
                 row.append(info, add)
                 list.append(row)

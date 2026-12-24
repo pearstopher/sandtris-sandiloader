@@ -3,13 +3,23 @@
     "file": "mods/speed-scatter.js",
     "uuid": "c2d1f0a4-7a3e-4f6b-9b52-5e8a1d3c7f90",
     "name": "Speed and Scatter",
-    "description": "Hold Up to slow the fall, tap Up to spin, Down to speed up. Faster means more scatter."
+    "description": "Hold Up to slow the fall, tap Up to spin, Down to speed up. Faster means more scatter.",
+    "version": [
+      1,
+      0,
+      0
+    ]
   },
   {
     "file": "mods/custom-shapes.js",
     "uuid": "5b8e2c71-3d94-4a0f-8c16-e7a4b9d20f35",
     "name": "Custom Shapes",
-    "description": "Draw your own 4-cell shapes. They appear alongside the standard ones."
+    "description": "Draw your own shapes on a 4x4 grid. They appear alongside the standard ones.",
+    "version": [
+      1,
+      1,
+      0
+    ]
   },
   {
     "file": "modBrowser/data/staticpowder.js",
