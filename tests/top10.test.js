@@ -39,3 +39,55 @@ test("load copes with missing or broken data", () => {
   assert.deepStrictEqual(top10.load(memory({ [top10.KEY]: "{not json" })), []);
   assert.deepStrictEqual(top10.load(memory({ [top10.KEY]: '{"a":1}' })), []);
 });
+
+// ---- Shared top 10 (#15), with a fake server ----
+const reply = (status, body) => ({ ok: status >= 200 && status < 300, status, json: async () => body });
+
+test("qualifies: any score while the list is short, otherwise it must beat the 10th", () => {
+  const full = Array.from({ length: 10 }, (_, i) => ({ score: 100 - i }));
+  assert.strictEqual(top10.qualifies([], 5), true);
+  assert.strictEqual(top10.qualifies(full, 92), true);
+  assert.strictEqual(top10.qualifies(full, 91), false);
+  assert.strictEqual(top10.qualifies(full, 0), false);
+});
+
+test("cleanName trims, drops control characters and cuts to 16", () => {
+  assert.strictEqual(top10.cleanName("  Ann\n\tLee "), "Ann Lee");
+  assert.strictEqual(top10.cleanName("x".repeat(40)).length, 16);
+  assert.strictEqual(top10.cleanName(" \n "), "");
+  assert.strictEqual(top10.cleanName(null), "");
+});
+
+test("fetchShared returns the server's list", async () => {
+  const fake = async () => reply(200, { scores: [{ name: "A", score: 9, lines: 1 }, null, { name: "B" }] });
+  assert.deepStrictEqual(await top10.fetchShared(fake, "u"), [{ name: "A", score: 9, lines: 1 }]);
+});
+
+test("fetchShared rejects when the server is unreachable or answers badly", async () => {
+  await assert.rejects(top10.fetchShared(async () => { throw new Error("offline"); }, "u"));
+  await assert.rejects(top10.fetchShared(async () => reply(500, {}), "u"));
+  await assert.rejects(top10.fetchShared(async () => reply(200, { nope: 1 }), "u"));
+});
+
+test("submitShared posts the cleaned name, score and lines", async () => {
+  let seen;
+  const fake = async (url, opts) => { seen = { url, opts }; return reply(200, { scores: [{ name: "Ann", score: 50, lines: 3 }] }); };
+  const list = await top10.submitShared(fake, "api", { name: "  Ann ", score: 50, lines: 3 });
+  assert.strictEqual(seen.opts.method, "POST");
+  assert.deepStrictEqual(JSON.parse(seen.opts.body), { name: "Ann", score: 50, lines: 3 });
+  assert.strictEqual(list[0].name, "Ann");
+});
+
+test("submitShared refuses an empty name and reports server errors", async () => {
+  let called = false;
+  await assert.rejects(top10.submitShared(async () => { called = true; }, "api", { name: " ", score: 1, lines: 0 }));
+  assert.strictEqual(called, false);
+  await assert.rejects(top10.submitShared(async () => reply(429, {}), "api", { name: "A", score: 1, lines: 0 }));
+});
+
+test("the personal list is unaffected when the server fails", async () => {
+  const s = memory();
+  top10.record(s, 40, 2, "t");
+  await assert.rejects(top10.fetchShared(async () => { throw new Error("offline"); }, "u"));
+  assert.deepStrictEqual(top10.load(s).map((e) => e.score), [40]);
+});

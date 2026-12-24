@@ -43,8 +43,15 @@ module.exports = [
   {
     file: "main.html",
     find: "Weekly Leaderboard",
-    replace: "Your Top 10",
-    description: "Leaderboard heading says Your Top 10 (#10)",
+    replace: '<div id="top10-tabs"></div>',
+    description: "Leaderboard heading becomes the Yours / Everyone tabs, filled in by top10.js (#10, #15)",
+  },
+  {
+    file: "style.css",
+    find: "#leaderboard-list{",
+    replace:
+      "#top10-tabs button{\n  margin: 0 4px 8px;\n  padding: 5px;\n}\n\n#shared-list{\n  height: 550px;\n}\n\n#shared-list p, #shared-form p{\n  font-size: 12px;\n  line-height: 1.6;\n}\n\n#shared-form input{\n  width: 170px;\n  margin-bottom: 6px;\n}\n\n#leaderboard-list{",
+    description: "Style the shared top 10 and its name form (#15)",
   },
   {
     file: "main.html",

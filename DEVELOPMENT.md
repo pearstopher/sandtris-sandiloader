@@ -24,6 +24,8 @@ One-time: install WinSCP (`winget install WinSCP.WinSCP`), save a session with i
 
 Each time: `npm run deploy`. It rebuilds, then uploads to that folder, overwriting files. It never deletes anything on the server, so a removed or renamed file has to be deleted by hand.
 
+The shared top 10 (#15) is `api/scores.php` (PHP 8 with pdo_sqlite). It creates its own database in `api/data/` on first use, with a deny-all `.htaccess` beside it. Deploy skips hidden files and any database, so it never overwrites or publishes the live scores. To remove test scores, delete rows from `scores` in `api/data/scores.sqlite` on the server.
+
 ## Edit-and-test loop
 1. Add or change an entry in `patches/index.js`. Each is `{ file, find, replace, description }`. `find` must match exactly once in the upstream file, and should quote as little upstream code as possible.
 2. `npm test` for the logic (patch engine in `scripts/lib/patch.js`, tests in `tests/`).

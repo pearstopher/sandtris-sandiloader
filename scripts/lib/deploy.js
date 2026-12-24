@@ -26,10 +26,14 @@ function winscpScript({ session, localDir, parent }) {
   ].join("\n");
 }
 
-/** Skips hidden files and developer docs, but keeps our own top-level .htaccess. */
+/**
+ * Skips hidden files and developer docs, but keeps our own top-level .htaccess.
+ * Never publishes a database, so a deploy cannot overwrite the live leaderboard (#15).
+ */
 function isPublished(relativePath) {
   if (relativePath === ".htaccess") return true;
   const parts = relativePath.split("/");
+  if (/\.(sqlite3?|db)$/i.test(parts[parts.length - 1]) || relativePath.startsWith("api/data")) return false;
   return !parts.some((p) => p.startsWith(".")) && parts[0] !== "docs";
 }
 

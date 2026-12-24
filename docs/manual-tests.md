@@ -109,3 +109,15 @@ Results:
 4. Play on: the new shape appears now and then, in play and in the "next" preview. It moves left/right, spins with Up (stays inside the field), falls, turns to sand and clears lines like the others.
 5. Refresh and start a game: the shape is still saved (console shows 1 saved shape).
 6. Remove the shape, also while one is falling. The game does not crash and it no longer spawns. Refresh: it stays removed.
+
+## Shared top 10 (#15)
+The PHP endpoint cannot run with `npm run serve`; test it on the live site after `npm run deploy` (or with `php -S localhost:8000 -t build/site` if PHP is installed).
+1. Open the game. The side panel has two tabs, "Yours" and "Everyone". "Everyone" shows the shared list (empty at first).
+2. Open `<site>/api/scores.php` in the browser: it shows `{"scores":[...]}`. Open `<site>/api/data/scores.sqlite`: it must be refused (403/404), never downloaded.
+3. Finish a game with a score above 0. The panel switches to "Everyone" and asks for a name (no browser popup). Typing letters, including P, does not move or pause anything.
+4. Enter a name and Submit: the shared list shows it. Reload: it is still there. "Yours" also lists the score.
+5. Submit again within 15 seconds: it fails with "Could not send" and the personal list is unaffected.
+6. Play until a score would not make the shared top 10: no name box appears.
+7. Block the endpoint (rename `api/scores.php` on the server, or go offline), reload and finish a game: "Everyone" says "Shared top 10 unavailable.", "Yours" still records the score. Restore the file.
+8. Remove any test scores from the live database afterwards.
+9. After another `npm run deploy`, the scores from step 4 are still there (deploy never touches the database).

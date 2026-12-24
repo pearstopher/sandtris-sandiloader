@@ -7,6 +7,13 @@ test("remoteDir is split into parent and folder", () => {
   assert.deepStrictEqual(splitRemoteDir("example.com/sandtris/"), { parent: "example.com/", name: "sandtris" });
 });
 
+test("a database is never published", () => {
+  assert.strictEqual(isPublished("api/scores.php"), true);
+  assert.strictEqual(isPublished("api/data/scores.sqlite"), false);
+  assert.strictEqual(isPublished("api/scores.sqlite"), false);
+  assert.strictEqual(isPublished("other/leaders.db"), false);
+});
+
 test("remoteDir cannot be a site root, absolute or escape upwards", () => {
   for (const bad of ["", "example.com", "/home/sandtris", "example.com/..", "a/../b", 'a/b"c']) {
     assert.throws(() => splitRemoteDir(bad), /remoteDir/, bad);
