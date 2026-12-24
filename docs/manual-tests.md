@@ -138,6 +138,15 @@ The PHP endpoint cannot run with `npm run serve`; test it on the live site after
 8. Remove any test scores from the live database afterwards.
 9. After another `npm run deploy`, the scores from step 4 are still there (deploy never touches the database).
 
+## Custom colors mod (#61)
+1. Run `npm run setup`, `npm run serve`, open http://localhost:8000/. Mods, Add Mod: add Custom Colors from the list, Reload, start a game. The console shows `[custom-colors] loaded; 4 color(s)` and a "Colors" button appears top right.
+2. Open Colors. Press + up to 10 and - down to 1: the number of pickers follows. With 1 color all blocks are that color; next-block preview matches.
+3. Pick a different color in a picker: new blocks use it. Falling sand keeps its old colors.
+4. Lines of one color still clear as usual with 2, 7 and 10 colors.
+5. Reload: the number and colors are kept.
+6. With More Colors also added, Custom Colors' choice is what you see.
+7. Delete Custom Colors, Reload: the original four colors are back.
+
 ## Mute button (#46)
 1. Start a game with music playing. Press Mute in the left sidebar: music and effects stop, the button says Unmute.
 2. Press Unmute: music and effects come back at the volumes the sliders show.
