@@ -293,4 +293,16 @@ module.exports = [
     replace: "<script src=\"controls.js\"></script>\n\t<script src=\"top10.js\"></script>",
     description: "Sidebar controls; loaded before any mod (#38)",
   },
+  {
+    file: "sketch.js",
+    find: "_0x3f0b12 < 4",
+    replace: "_0x3f0b12 < _0x168184.length / 2",
+    description: "Shapes can have any number of squares (#40)",
+  },
+  {
+    file: "sketch.js",
+    find: "_0x13cedf < 4",
+    replace: "_0x13cedf < blockType[this.type][this.rot].length / 2",
+    description: "Shapes can have any number of squares (#40)",
+  },
 ];

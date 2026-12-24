@@ -14,6 +14,8 @@ test("the mod list includes our mods, matching their manifests (#33)", () => {
     assert.ok(item, file);
     assert.strictEqual(item.uuid, manifest.uuid);
     assert.strictEqual(item.name, manifest.name);
+    // A version mismatch is what makes the list offer an update (#40).
+    assert.deepStrictEqual(item.version, manifest.modVersion);
   }
 });
 

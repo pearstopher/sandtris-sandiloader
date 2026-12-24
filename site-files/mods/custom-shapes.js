@@ -1,16 +1,16 @@
 // Custom shapes mod (#13).
-// Draw a shape on a 4x4 grid (exactly 4 cells), save it, and it spawns with the standard shapes.
+// Draw a shape on a 4x4 grid (1 to 16 cells), save it, and it spawns with the standard shapes.
 // Shapes are kept in localStorage under STORAGE_KEY as lists of [col, row] cells (row 0 = top).
 
 const STORAGE_KEY = "customShapes"
 const GRID = 4
-const CELLS = 4
+const MAX_CELLS = GRID * GRID
 
 // ---- Core logic (no browser needed, unit tested) ----
 
 // Cells are [col, row] with row 0 at the top of the drawing. Returns an error string or null.
 function validateShape(cells) {
-    if (!Array.isArray(cells) || cells.length !== CELLS) return "Pick exactly " + CELLS + " cells."
+    if (!Array.isArray(cells) || cells.length < 1 || cells.length > MAX_CELLS) return "Pick at least one cell."
     const seen = new Set()
     for (const c of cells) {
         if (!Array.isArray(c) || !Number.isInteger(c[0]) || !Number.isInteger(c[1])) return "Bad cell."
@@ -29,7 +29,7 @@ function normalize(points) {
     return points.map(p => [p[0] - minX, p[1] - minY])
 }
 
-// Turns drawn cells into what the game wants: 4 rotations of 8 numbers, plus widths and heights
+// Turns drawn cells into what the game wants: 4 rotations of x, y pairs, plus widths and heights
 // (the largest x / y of each rotation). Rotation order is clockwise, one step per spin.
 function toGameShape(cells) {
     let pts = cells.map(([col, row]) => [col, GRID - 1 - row])
@@ -96,7 +96,7 @@ function typeAfterRemoval(type, baseCount, removedIndex) {
 
 if (typeof module !== "undefined") {
     module.exports = {
-        STORAGE_KEY, GRID, CELLS,
+        STORAGE_KEY, GRID, MAX_CELLS,
         validateShape, normalize, toGameShape, loadShapes, saveShapes, addShape, removeShape,
         applyShapes, typeAfterRemoval,
     }
@@ -107,12 +107,12 @@ if (typeof module !== "undefined") {
 function GetManifest() {
     return {
         name: "Custom Shapes",
-        description: "Draw your own 4-cell shapes on a 4x4 grid. They spawn alongside the standard shapes.",
+        description: "Draw your own shapes on a 4x4 grid. They spawn alongside the standard shapes.",
         author: "me",
         websiteURL: "https://github.com/pearstopher/sandtris-sandiloader",
         takeToWebsite: false,
         imageURL: "favicon.png",
-        modVersion: [1, 0, 0],
+        modVersion: [1, 1, 0],
         uuid: "5b8e2c71-3d94-4a0f-8c16-e7a4b9d20f35",
     }
 }
@@ -147,7 +147,7 @@ function RunMod() {
     const saveBtn = el("button", "", "Save shape")
     const clearBtn = el("button", "", "Clear")
     panel.append(toggle, body)
-    body.append(el("div", "", "Pick " + CELLS + " cells:"), drawing, saveBtn, clearBtn, message, list)
+    body.append(el("div", "", "Pick the cells:"), drawing, saveBtn, clearBtn, message, list)
     toggle.onclick = () => { body.style.display = body.style.display === "none" ? "block" : "none"; toggle.blur() }
 
     const cellEls = []
@@ -157,7 +157,7 @@ function RunMod() {
             c.onclick = () => {
                 const i = draft.findIndex(d => d[0] === col && d[1] === row)
                 if (i >= 0) draft.splice(i, 1)
-                else if (draft.length < CELLS) draft.push([col, row])
+                else draft.push([col, row])
                 paint()
             }
             cellEls.push(c)
