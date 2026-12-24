@@ -55,6 +55,10 @@ function main() {
   const patched = applyPatches(files, patches);
   for (const f of touched) fs.writeFileSync(path.join(site, f), patched[f]);
 
+  // Our own files (site-files/) are copied in as-is.
+  const own = path.join(root, "site-files");
+  if (fs.existsSync(own)) fs.cpSync(own, site, { recursive: true });
+
   const version = require("../package.json").version || "0.0.0";
   const builtAt = new Date().toISOString();
   fs.writeFileSync(path.join(site, "build-info.js"), buildInfoScript({ version, commit: COMMIT, builtAt }));

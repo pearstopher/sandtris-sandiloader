@@ -36,3 +36,11 @@ Results:
 2. Add two mods in a row by URL (Add Mod) without refreshing, e.g. http://localhost:8000/mods/examplemod.js and a second mod. Both show in the list.
 3. Refresh. Both are still listed and enabled mods take effect.
 4. Delete the mods one by one, including the last. Refresh: none come back (Example Mod is not re-added).
+
+## Personal top 10 (#10)
+1. Run `npm run setup`, `npm run serve`, open http://localhost:8000/ and play.
+2. The side panel heading says "Your Top 10" and is empty on a fresh browser.
+3. Let a game end. The score appears in the list.
+4. Play several more games with different scores. The list is sorted best first.
+5. Refresh. The same scores are still listed.
+6. After more than 10 games, only the best 10 are shown.
