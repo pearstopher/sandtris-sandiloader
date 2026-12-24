@@ -192,3 +192,13 @@ On a phone (or a browser window 610px wide or less):
 3. Press START, ABOUT, then Pause (P or the keyboard): each screen fits inside the game box. Let a game end: the Game over screen fits too.
 4. Turn the phone sideways and back: the box rescales to fit.
 5. Open it in a wide desktop window: the three-column layout is unchanged.
+
+## Mobile button pad (#85)
+On a phone (or a browser window 610px wide or less, with touch):
+1. Open the game: below the game box is a black area with five grey buttons: fast (double triangle) and up arrow in the top row, down arrow below them, left and right arrows on the right. On a wide desktop window there is no pad.
+2. Press START. Hold left and right: the block moves while you hold. Tap up: it rotates once per tap. Hold down: it falls faster. Hold fast and left together: it moves sideways about twice as far.
+3. Hold two buttons at once (for example left and down): both work together.
+4. Hold left, then slide your finger off the button: the block stops. Switch to another app while holding a button and come back: nothing is stuck pressed.
+5. Long-press, double-tap and drag on the pad: no text selection, menu, zoom or page scroll.
+6. With the Speed and Scatter mod on: tap up rotates; holding up slows the block without rotating.
+7. Tap pad buttons on the start, pause and game over screens: nothing breaks.

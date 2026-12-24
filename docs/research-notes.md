@@ -61,3 +61,9 @@ Measured on sandtris.com on 2026-12-24 and reproduced with our own CSS/JS (`site
 - Centring with `left: 50%` plus a negative margin on the unscaled box came out about 40px off; the margin approach above does not.
 - The dialogs (Start, About, Pause, Game over, Mods) are absolutely placed inside the game box, which the scale transform makes their containing block, so they shrink with it. All of them fit at 390x844 and 375x550.
 - Checked in headless Edge over the DevTools protocol (mobile emulation + touch): at 390 wide the box is at x=1.6, 387x425; at 1400x900 the desktop layout is unchanged (box 610x670 at x=395).
+
+## Mobile button pad (#85)
+- The pad sends synthetic `keydown`/`keyup` events (with `key`, `keyCode` and `which`) to the game window. p5's `keyIsDown` sees them (checked in headless Edge with touch emulation), so rotate-once-per-press, Shift for fast and the Speed and Scatter mod all work unchanged.
+- Pointer events track each finger; a finger that slides off its button, a cancelled touch, window blur and the page being hidden all release the key.
+- The pad is a child of the game box (`#cnv`, absolutely placed at `top: 100%`), so it scales with the box. `mobile.js` adds its 192px to the page height.
+- At 375x550 the pad is below the fold, so the page scrolls to reach it, as on the original.

@@ -29,3 +29,62 @@ test("the pages have the phone viewport and dynamic height (#84)", () => {
   assert.ok(mine.some((p) => /name="viewport"/.test(p.replace) && /mobile\.css/.test(p.replace)));
   assert.ok(mine.some((p) => /mobile\.js/.test(p.replace)));
 });
+
+const { BUTTONS, createPad } = require("../site-files/mobile-pad.js");
+
+function recorder() {
+  const events = [];
+  return { events, send: (type, b) => events.push(type + ":" + b.key) };
+}
+
+test("pad buttons map to the arrow keys and Shift (#85)", () => {
+  const keys = Object.fromEntries(BUTTONS.map((b) => [b.id, b.keyCode]));
+  assert.deepStrictEqual(keys, { fast: 16, rotate: 38, down: 40, left: 37, right: 39 });
+  assert.strictEqual(BUTTONS.length, 5);
+});
+
+test("a pad button is held while touched and released on lift (#85)", () => {
+  const r = recorder();
+  const pad = createPad(r.send);
+  pad.press(1, "left");
+  assert.ok(pad.isHeld("left"));
+  pad.release(1);
+  assert.ok(!pad.isHeld("left"));
+  assert.deepStrictEqual(r.events, ["keydown:ArrowLeft", "keyup:ArrowLeft"]);
+});
+
+test("several buttons can be held at once (#85)", () => {
+  const r = recorder();
+  const pad = createPad(r.send);
+  pad.press(1, "fast");
+  pad.press(2, "left");
+  pad.release(1);
+  assert.ok(pad.isHeld("left") && !pad.isHeld("fast"));
+  assert.deepStrictEqual(r.events, ["keydown:Shift", "keydown:ArrowLeft", "keyup:Shift"]);
+});
+
+test("a button stays down until its last touch lets go (#85)", () => {
+  const r = recorder();
+  const pad = createPad(r.send);
+  pad.press(1, "down");
+  pad.press(2, "down");
+  pad.release(1);
+  assert.deepStrictEqual(r.events, ["keydown:ArrowDown"]);
+  pad.release(2);
+  assert.deepStrictEqual(r.events, ["keydown:ArrowDown", "keyup:ArrowDown"]);
+});
+
+test("releaseAll lets go of everything and ignores unknown touches (#85)", () => {
+  const r = recorder();
+  const pad = createPad(r.send);
+  pad.press(1, "rotate");
+  pad.press(2, "right");
+  pad.release(99);
+  pad.releaseAll();
+  assert.ok(!pad.isHeld("rotate") && !pad.isHeld("right"));
+  assert.strictEqual(r.events.filter((e) => e.startsWith("keyup")).length, 2);
+});
+
+test("the pad script is added to the game page (#85)", () => {
+  assert.ok(patches.some((p) => /#85/.test(p.description) && /mobile-pad\.js/.test(p.replace)));
+});
