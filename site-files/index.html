@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SANDTRIS</title>
+    <link rel="icon" type="image/x-icon" href="favicon.png">
+    <style>
+        body { margin: 0; overflow: hidden; background: black; }
+        #game { display: block; width: 100vw; height: 100vh; border: none; }
+    </style>
+</head>
+<body>
+    <script>
+        // The game runs in a frame so a broken mod cannot take this page with it.
+        // Opening this address with ?disable-mods switches every mod off first.
+        let mods = []
+        try { mods = JSON.parse(localStorage.getItem("mods")) || [] } catch (e) { console.warn(e) }
+        if (new URLSearchParams(location.search).has("disable-mods")) {
+            mods.forEach(m => { if (m) m.enabled = false })
+            history.replaceState(null, "", location.pathname)
+        }
+        localStorage.setItem("mods", JSON.stringify(mods))
+        const frame = document.createElement("iframe")
+        frame.id = "game"
+        frame.src = "main.html"
+        frame.allowFullscreen = true
+        frame.onload = () => frame.contentWindow.focus()
+        document.body.append(frame)
+    </script>
+</body>
+</html>
