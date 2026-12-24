@@ -44,8 +44,8 @@ module.exports = [
     file: "style.css",
     find: "#leaderboard-list{",
     replace:
-      "#top10-title{\n  margin-bottom: 8px;\n}\n\n#top10-tabs button{\n  margin: 0 2px 8px;\n  padding: 5px;\n}\n\n#shared-list, #weekly-list{\n  height: 550px;\n}\n\n#shared-list p, #weekly-list p, #shared-form p{\n  font-size: 12px;\n  line-height: 1.6;\n}\n\n#shared-form input{\n  width: 170px;\n  margin-bottom: 6px;\n}\n\n#leaderboard-list{",
-    description: "Style the shared top 10 and its name form (#15)",
+      "#top10-title{\n  margin-bottom: 8px;\n}\n\n#top10-tabs button{\n  margin: 0 2px 8px;\n  padding: 5px;\n}\n\n#shared-list, #weekly-list{\n  height: 550px;\n}\n\n#shared-list p, #weekly-list p{\n  font-size: 12px;\n  line-height: 1.6;\n}\n\n#shared-form input{\n  width: 170px;\n  margin-bottom: 6px;\n}\n\n#leaderboard-list{",
+    description: "Style the shared top 10 (#15, #80)",
   },
   {
     file: "main.html",
@@ -310,5 +310,17 @@ module.exports = [
     find: ">SANDTRIS SANDILOADER</h1>",
     replace: ">SANDTRIS+</h1>",
     description: "Page heading is SANDTRIS+ (#67)",
+  },
+  {
+    file: "sketch.js",
+    find: "function submitScore() {",
+    replace: "function submitScore() {\n  return Top10.submit()",
+    description: "The game-over Submit button sends the score to the shared leaderboard (#80)",
+  },
+  {
+    file: "main.html",
+    find: '<div id="bestScoreEntry" class="leaderboard"></div>',
+    replace: "",
+    description: "Remove the empty grey bar under the leaderboard (#80)",
   },
 ];
