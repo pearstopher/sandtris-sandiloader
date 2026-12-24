@@ -44,6 +44,10 @@ Ignore "Reload to apply" and refresh steps for mods elsewhere in this file.
 2. Add a mod by link: it is running without a manual reload.
 3. Disable all mods in the sidebar switches every mod off.
 
+## Done button (#54)
+1. The Mods screen closes with one Done button.
+2. Open the game in two tabs. Switch a mod in one: the other shows the same On/Off.
+
 ## Credits sidebar (#34)
 1. The left sidebar says Credits and shows no ads.
 2. Each of the three links opens the right page in a new tab.

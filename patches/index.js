@@ -293,4 +293,10 @@ module.exports = [
     replace: "\"._MODITEM_\"+dupeMod.uuid)?.remove()",
     description: "One mod list (#50)",
   },
+  {
+    file: "main.html",
+    find: "class=\"redbutton shortButton\" onClick=\"toggleModMenu()\">X</button>",
+    replace: "class=\"greenbutton shortButton\" onClick=\"toggleModMenu()\">Done</button>",
+    description: "One Done button closes the Mods screen (#54)",
+  },
 ];
