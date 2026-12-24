@@ -40,6 +40,12 @@ Results:
 1. The left sidebar says Credits and shows no ads.
 2. Each of the three links opens the right page in a new tab.
 
+## Sidebar, scrolling and Discord (#38)
+1. There is no header above the game and no Discord link.
+2. Shrink the window until it can scroll, then play: the arrow keys do not scroll.
+3. Fullscreen, Disable all and Delete all work from the left sidebar.
+4. Open the address with ?disable-mods: every mod is switched off.
+
 ## Setup script (#1)
 1. Run `npm run setup`. Expect "Built build/site from 712ec35 ...".
 2. Run `npm run serve` and open http://localhost:8000/. The Sandiloader page loads.
