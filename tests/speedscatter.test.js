@@ -51,7 +51,9 @@ test("only the landed block's grains are picked up", () => {
 test("a fast landing throws sand wide and then stops", () => {
   const grid = empty(1, 100);
   for (let x = 46; x < 54; x++) grid[0][x] = sand();
-  let splash = m.startSplash(m.landedGrains(grid, 46, 0, [0, 0]), () => 0.99);
+  let n = 0;
+  const rand = () => (n++ % 4 < 2 ? 0.99 : 0.1); // alternate: right/far, left/near...
+  let splash = m.startSplash(m.landedGrains(grid, 46, 0, [0, 0]), rand);
   let frames = 0;
   while (splash.length) {
     splash = m.stepSplash(grid, splash, 100);
@@ -59,7 +61,21 @@ test("a fast landing throws sand wide and then stops", () => {
   }
   const xs = where(grid);
   assert.strictEqual(xs.length, 8); // none lost or doubled
-  assert.ok(Math.min(...xs) <= 46 - m.SPLASH.min && Math.max(...xs) >= 53 + m.SPLASH.min);
+  assert.ok(Math.max(...xs) - Math.min(...xs) >= 8 + 2 * m.SPLASH.min);
+});
+
+test("a fast splash mixes directions across the whole block, with no split at the centre", () => {
+  const grid = empty(1, 100);
+  for (let x = 46; x < 54; x++) grid[0][x] = sand();
+  const splash = m.startSplash(m.landedGrains(grid, 46, 0, [0, 0]), Math.random);
+  for (let i = 0; i < 200; i++) {
+    const s = m.startSplash(m.landedGrains(grid, 46, 0, [0, 0]), Math.random);
+    splash.push(...s);
+  }
+  // Grains from the left half go right, and grains from the right half go left, about half the time.
+  const leftHalfRight = splash.filter((g) => g.x < 50 && g.dir > 0).length;
+  const leftHalf = splash.filter((g) => g.x < 50).length;
+  assert.ok(leftHalfRight / leftHalf > 0.35 && leftHalfRight / leftHalf < 0.65);
 });
 
 test("splash leaves static sand alone and stays on the grid", () => {

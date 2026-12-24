@@ -115,6 +115,7 @@ Ignore "Reload to apply" and refresh steps for mods elsewhere in this file.
 2. Tap Up quickly (under 200 ms): the block spins once when you release, not when you press.
 3. Hold Up for a second: the block falls slower while held; on release it does not spin.
 4. Hold Down until a block lands: its sand splashes wide, then stops. Hold Up until one lands: it settles gently in a clump. At normal speed it behaves as without the mod.
+5. Look closely at a fast splash: sand from both sides of the block should mix and spread as one splash, with no gap or split down the middle.
 5. Left/Right still move, P still pauses. Switch tab/window while holding a key: speed returns to normal.
 6. Delete the mod and refresh: Up spins on press and the game behaves as before.
 

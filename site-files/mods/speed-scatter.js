@@ -80,17 +80,19 @@ function landedGrains(grid, x, y, shape) {
 // Grain format as in the game grid: cell [4] = line-check flag, [5] = static.
 function startSplash(grains, rand) {
     if (!grains.length) return []
-    const centre = grains.reduce((sum, g) => sum + g.x, 0) / grains.length
-    return grains
+    // Each grain is thrown either way at random, so the sand is mixed, not split into two halves.
+    const thrown = grains
         .filter(g => !g.cell[5])
-        // Outermost first, so they are out of the way of the ones behind them.
-        .sort((a, b) => Math.abs(b.x - centre) - Math.abs(a.x - centre))
         .map(g => ({
             cell: g.cell, x: g.x, y: g.y,
-            dir: g.x > centre ? 1 : g.x < centre ? -1 : rand() < 0.5 ? -1 : 1,
+            dir: rand() < 0.5 ? -1 : 1,
             left: SPLASH.min + Math.floor(rand() * (SPLASH.max - SPLASH.min + 1)),
             frames: SPLASH.frames,
         }))
+    // Outermost first in each direction, so grains are out of the way of the ones behind them.
+    const right = thrown.filter(g => g.dir > 0).sort((a, b) => b.x - a.x)
+    const left = thrown.filter(g => g.dir < 0).sort((a, b) => a.x - b.x)
+    return right.concat(left)
 }
 
 // Moves the thrown grains one frame on. Returns those still moving; once a grain's distance or
@@ -102,13 +104,14 @@ function stepSplash(grid, splash, columns) {
         if (y === undefined) return false
         g.y = y
         for (let i = 0; i < SPLASH.step && g.left > 0; i++) {
-            const next = g.x + g.dir
+            // Thrown grains fly over sand in their way and land in the next free cell.
+            let next = g.x + g.dir
+            while (next >= 0 && next < columns && grid[y][next] != null) next += g.dir
             if (next < 0 || next >= columns) return false
-            if (grid[y][next] != null) break
             grid[y][next] = g.cell
             grid[y][g.x] = null
+            g.left -= Math.abs(next - g.x)
             g.x = next
-            g.left--
         }
         return --g.frames > 0 && g.left > 0
     })
@@ -153,7 +156,7 @@ function GetManifest() {
         websiteURL: "https://github.com/pearstopher",
         takeToWebsite: false,
         imageURL: "favicon.png",
-        modVersion: [1, 1, 0],
+        modVersion: [1, 1, 1],
         uuid: "c2d1f0a4-7a3e-4f6b-9b52-5e8a1d3c7f90",
     }
 }
