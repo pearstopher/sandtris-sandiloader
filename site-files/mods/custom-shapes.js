@@ -108,8 +108,8 @@ function GetManifest() {
     return {
         name: "Custom Shapes",
         description: "Draw your own shapes on a 4x4 grid. They spawn alongside the standard shapes.",
-        author: "me",
-        websiteURL: "https://github.com/pearstopher/sandtris-sandiloader",
+        author: "Christopher Snow",
+        websiteURL: "https://github.com/pearstopher",
         takeToWebsite: false,
         imageURL: "favicon.png",
         modVersion: [1, 1, 0],

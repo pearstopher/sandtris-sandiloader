@@ -1,6 +1,11 @@
 // The one list of mods (#50): the default mods for everyone, then any added by link.
 (function () {
     // ---- Core logic (unit tested) ----
+    // Only web links, so a mod can't put a script link in the list.
+    function safeUrl(url) {
+        return /^https?:\/\//i.test(String(url || "")) ? String(url) : ""
+    }
+
     function buildRows(catalog, installed) {
         const saved = new Map(installed.filter(Boolean).map(m => [m.uuid, m]))
         const rows = catalog.map(item => {
@@ -8,6 +13,7 @@
             saved.delete(item.uuid)
             return {
                 uuid: item.uuid, name: item.name, description: item.description, file: item.file,
+                author: item.author, url: safeUrl(item.url),
                 on: !!(mod && mod.enabled), custom: false,
                 // Added mods are saved copies, which can fall behind the hosted file.
                 outdated: !!(mod && item.version && String(mod.version) !== String(item.version)),
@@ -16,6 +22,7 @@
         for (const mod of saved.values()) {
             rows.push({
                 uuid: mod.uuid, name: mod.name, description: mod.description,
+                author: mod.author, url: safeUrl(mod.websiteURL),
                 on: !!mod.enabled, custom: true, outdated: false,
             })
         }
@@ -96,6 +103,17 @@
             info.append(make("div", "font-size:16px;", row.name), make("div", "font-size:11px;color:#aaa;", row.description))
             const onOff = button(row.on ? "greenbutton" : "redbutton", row.on ? "On" : "Off", () => toggle(row))
             onOff.style.width = "64px"
+            if (row.author) {
+                const by = make("div", "font-size:11px;color:#aaa;margin-top:2px;", "By ")
+                if (row.url) {
+                    const a = make("a", "color:#8cf;", row.author)
+                    a.href = row.url
+                    a.target = "_blank"
+                    a.rel = "noopener"
+                    by.append(a)
+                } else by.append(row.author)
+                info.append(by)
+            }
             item.append(info, onOff)
             if (row.custom) item.append(button("bluebutton", "Delete", () => remove(row)))
             list.append(item)

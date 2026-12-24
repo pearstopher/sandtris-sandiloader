@@ -44,3 +44,20 @@ test("the list has every default mod, then link-added ones which alone can be de
     ["Z", false, true, false],
   ]);
 });
+
+test("each row carries its author and link; only web links are kept (#60)", () => {
+  const { buildRows } = require("../site-files/mod-list.js");
+  const items = [{ uuid: "a", name: "A", author: "Ann", url: "https://example.com/a" }];
+  const rows = buildRows(items, [
+    { uuid: "z", name: "Z", author: "Zed", websiteURL: "javascript:alert(1)" },
+    { uuid: "y", name: "Y", author: "Yan", websiteURL: "https://example.com/y" },
+  ]);
+  assert.deepStrictEqual(rows.map((r) => [r.author, r.url]), [
+    ["Ann", "https://example.com/a"],
+    ["Zed", ""],
+    ["Yan", "https://example.com/y"],
+  ]);
+  for (const m of catalog) {
+    assert.ok(m.author && /^https:\/\//.test(m.url), m.name);
+  }
+});

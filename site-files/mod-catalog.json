@@ -8,7 +8,9 @@
       1,
       1,
       0
-    ]
+    ],
+    "author": "Christopher Snow",
+    "url": "https://github.com/pearstopher"
   },
   {
     "file": "mods/custom-shapes.js",
@@ -19,18 +21,24 @@
       1,
       1,
       0
-    ]
+    ],
+    "author": "Christopher Snow",
+    "url": "https://github.com/pearstopher"
   },
   {
     "file": "modBrowser/data/staticpowder.js",
     "uuid": "cc06b6f2-6a46-4299-bc13-aa6a1cfc90e9",
     "name": "Static Powder",
-    "description": "Sand does not slide sideways. By minidogg."
+    "description": "Sand does not slide sideways.",
+    "author": "minidogg",
+    "url": "https://github.com/minidogg/sandtris-sandiloader"
   },
   {
     "file": "modBrowser/data/morecolors.js",
     "uuid": "e91a2d46-370b-47ca-9e31-bba33ff23784",
     "name": "More Colors",
-    "description": "Adds more block colors. From Sandiloader."
+    "description": "Adds more block colors.",
+    "author": "minidogg",
+    "url": "https://github.com/minidogg/sandtris-sandiloader"
   }
 ]
