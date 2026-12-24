@@ -27,3 +27,40 @@
     margin-left: calc((100vw - 610px * var(--mscale, 1)) / 2);
   }
 }
+
+/* Button pad (#85): hidden unless on a phone. Sits below the game box and is scaled with it. */
+#mobilepad {
+  display: none;
+}
+
+@media (max-width: 610px) {
+  #mobilepad {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 5px;
+    width: 600px;
+    height: 192px;
+    background: black;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: none;
+  }
+
+  #mobilepad .padbutton {
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    background: #777;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #mobilepad svg {
+    display: block;
+    pointer-events: none;
+  }
+}

@@ -3,6 +3,7 @@
 (function () {
     const MOBILE_MAX_WIDTH = 610 // at or below this the mobile layout applies
     const BOX_WIDTH = 615 // the game box is this wide when it is not scaled
+    const PAD_HEIGHT = 192 // the button pad under the box (#85)
 
     // How much to shrink the game box for a screen this wide: never bigger than normal.
     function scaleFor(width) {
@@ -33,7 +34,8 @@
         root.classList.add("mobile")
         root.style.setProperty("--mscale", s)
         // The unscaled box still takes its full height in the layout, so cut the page to the scaled height.
-        wrap.style.height = (box.offsetHeight * s) + "px"
+        // The button pad hangs below the box and scales with it, so it counts too.
+        wrap.style.height = ((box.offsetHeight + PAD_HEIGHT) * s) + "px"
     }
 
     apply()

@@ -335,4 +335,10 @@ module.exports = [
     replace: "</center>\n\n\t<script src=\"mobile.js\"></script>",
     description: "Mobile layout: scale the game box to the screen (#84)",
   },
+  {
+    file: "main.html",
+    find: '<script src="mobile.js"></script>',
+    replace: '<script src="mobile.js"></script>\n\t<script src="mobile-pad.js"></script>',
+    description: "Mobile button pad under the game box (#85)",
+  },
 ];
