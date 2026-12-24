@@ -1,0 +1,33 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert");
+const fs = require("fs");
+const path = require("path");
+const catalog = require("../site-files/mod-catalog.json");
+
+test("the mod list includes our mods, matching their manifests (#33)", () => {
+  const dir = path.join(__dirname, "..", "site-files", "mods");
+  for (const file of fs.readdirSync(dir)) {
+    const code = fs.readFileSync(path.join(dir, file), "utf8");
+    const manifest = new Function("module", `${code}\nreturn GetManifest()`)(undefined);
+    const item = catalog.find((m) => m.file === `mods/${file}`);
+    assert.ok(item, file);
+    assert.strictEqual(item.uuid, manifest.uuid);
+    assert.strictEqual(item.name, manifest.name);
+  }
+});
+
+test("updating the list leaves it open to further adds (#33)", () => {
+  const patches = require("../patches").filter((p) => p.file === "loader/modloader.js");
+  const sync = patches.find((p) => /interalApi\.mods = mods/.test(p.replace));
+  const copy = patches.find((p) => p.find === "Object.freeze(mods)");
+  const src = `let mods=[1]; const interalApi={mods}, ModApi={};
+    function updateData(){\n ${sync.find}\n ModApi.mods = ${copy.find} }`;
+  const { applyPatches } = require("../scripts/lib/patch");
+  const patched = applyPatches({ "loader/modloader.js": src }, [sync, copy])["loader/modloader.js"];
+  const api = new Function(patched + "; return {interalApi, updateData}")();
+  api.updateData();
+  api.interalApi.mods.push(2);
+  api.updateData();
+  assert.strictEqual(api.interalApi.mods.length, 2);
+});

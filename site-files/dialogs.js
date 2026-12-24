@@ -1,7 +1,7 @@
-// In-page replacements for alert, confirm and prompt (#32).
+// In-page replacements for alert and confirm (#32).
 // Each returns a promise, so callers must not expect an answer straight away.
 (function () {
-    function open(message, buttons, field) {
+    function open(message, buttons) {
         return new Promise(resolve => {
             const dialog = document.createElement("dialog")
             dialog.className = "gameDialog"
@@ -9,13 +9,6 @@
             const text = document.createElement("p")
             text.textContent = message
             dialog.append(text)
-            let input = null
-            if (field) {
-                input = document.createElement("input")
-                input.type = "text"
-                input.className = "namebox"
-                dialog.append(input, document.createElement("br"))
-            }
             let answer = buttons[buttons.length - 1].value // Escape means the last choice
             const row = document.createElement("div")
             row.style.cssText = "display:flex;gap:16px;justify-content:center;margin-top:12px;"
@@ -30,14 +23,11 @@
             dialog.append(row)
             // Keep typing in the dialog from moving or pausing the game.
             for (const type of ["keydown", "keyup", "keypress"]) {
-                dialog.addEventListener(type, e => {
-                    e.stopPropagation()
-                    if (input && type === "keydown" && e.key === "Enter") row.firstChild.click()
-                })
+                dialog.addEventListener(type, e => e.stopPropagation())
             }
             dialog.addEventListener("close", () => {
                 dialog.remove()
-                resolve(typeof answer === "function" ? answer(input) : answer)
+                resolve(answer)
             })
             document.body.append(dialog)
             dialog.showModal()
@@ -50,9 +40,5 @@
             { label: "Yes", style: "greenbutton", value: true },
             { label: "No", style: "redbutton", value: false },
         ]),
-        ask: message => open(message, [
-            { label: "OK", style: "greenbutton", value: input => input.value.trim() || null },
-            { label: "Cancel", style: "redbutton", value: null },
-        ], true),
     }
 })()
