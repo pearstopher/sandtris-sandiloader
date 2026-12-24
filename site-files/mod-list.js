@@ -29,7 +29,6 @@
 
     // ---- The page ----
     const list = document.getElementById("modlist")
-    const closeButton = document.querySelector("#modpage .redbutton.shortButton")
     let catalog = []
     let busy = false
 
@@ -51,9 +50,18 @@
         return b
     }
 
-    const reload = button("bluebutton", "Reload to apply", () => location.reload())
-    reload.style.display = "none"
-    const changed = () => { reload.style.display = "" }
+    // Mods patch the game before it starts, so applying a change means reloading the game frame (#52).
+    function apply(reopen) {
+        if (reopen) sessionStorage.setItem("reopenMods", "1")
+        location.reload()
+    }
+
+    function reopenMenu() {
+        if (!sessionStorage.getItem("reopenMods")) return
+        if (!window.modMenuPage || !window.startScreen) return setTimeout(reopenMenu, 100) // game not set up yet
+        sessionStorage.removeItem("reopenMods")
+        if (!window.modMenuPage.open) window.toggleModMenu()
+    }
 
     // One change at a time, and not before the mod loader has started.
     async function run(action) {
@@ -65,14 +73,17 @@
     const toggle = row => run(async () => {
         const have = installed().some(m => m && m.uuid === row.uuid)
         if (have) window.ModStore.setEnabled(row.uuid, !row.on)
-        else await window.addModFromUrl(row.file) // a default mod is fetched when first switched on
-        changed()
+        else {
+            await window.addModFromUrl(row.file) // a default mod is fetched when first switched on
+            if (!installed().some(m => m && m.uuid === row.uuid)) return
+        }
+        apply(true)
     })
 
     const remove = row => run(async () => {
         if (!await Dialogs.confirm("Delete " + row.name + " from your list?")) return
         window.ModStore.remove(row.uuid)
-        changed()
+        apply(true)
     })
 
     function render() {
@@ -100,8 +111,7 @@
         const before = localStorage.getItem("mods")
         await window.addModFromUrl(url)
         if (localStorage.getItem("mods") !== before) {
-            link.value = ""
-            changed()
+            apply(true)
         }
     })
     // Typing here must not pause or steer the game.
@@ -116,7 +126,7 @@
 
     list.style.cssText = "max-height:420px;height:auto;overflow-y:auto;"
     list.after(linkRow)
-    closeButton.before(reload)
+    document.querySelector("#modpage .refreshWarning").style.display = "none"
     window.addEventListener("modschanged", render)
 
     // Bring saved copies of default mods up to date, keeping each on or off.
@@ -126,11 +136,17 @@
             await run(async () => {
                 await window.addModFromUrl(row.file)
                 window.ModStore.setEnabled(row.uuid, row.on)
-                if (row.on) changed()
+                // Reload once at most per version, and never in the middle of a game.
+                const key = "updated " + row.uuid + " " + installed().find(m => m && m.uuid === row.uuid).version
+                if (row.on && window.startScreen && window.startScreen.open && !sessionStorage.getItem(key)) {
+                    sessionStorage.setItem(key, "1")
+                    apply(false)
+                }
             })
         }
     }
 
+    reopenMenu()
     fetch("mod-catalog.json", { cache: "no-cache" })
         .then(response => response.json())
         .then(items => { catalog = items; render(); updateOutdated() })

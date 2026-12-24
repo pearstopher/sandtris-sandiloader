@@ -21,8 +21,8 @@ Mods change the game. Press **Mods** on the start screen to see the list.
 
 - Each mod has one button showing **On** or **Off**. Click it to switch.
 - To use a mod from elsewhere, paste its link into the box and press **Add link**. It appears in your list only, with a **Delete** button.
-- Press **Reload to apply** when you're done. Your choices are kept between visits.
-- If a mod breaks the game, open the address with `?disable-mods` to start with every mod off.
+- Changes take effect straight away. Your choices are kept between visits.
+- **Disable all mods** in the left sidebar switches every mod off. If the page is too broken for that, add `?disable-mods` to the address.
 
 Default mods:
 

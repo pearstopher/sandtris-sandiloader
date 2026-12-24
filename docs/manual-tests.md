@@ -38,6 +38,12 @@ This replaces older steps below that mention Add Mod, a checkbox, delete-all or 
 4. Delete it, reload: it is gone. The default mods remain.
 5. Each mod's text fits its box without its own scrollbar.
 
+## Immediate mod changes (#52)
+Ignore "Reload to apply" and refresh steps for mods elsewhere in this file.
+1. Press Mods and switch a mod on: the game reloads by itself, the Mods screen is still open, and the mod works.
+2. Add a mod by link: it is running without a manual reload.
+3. Disable all mods in the sidebar switches every mod off.
+
 ## Credits sidebar (#34)
 1. The left sidebar says Credits and shows no ads.
 2. Each of the three links opens the right page in a new tab.
