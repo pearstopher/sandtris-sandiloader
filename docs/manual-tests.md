@@ -138,6 +138,13 @@ The PHP endpoint cannot run with `npm run serve`; test it on the live site after
 8. Remove any test scores from the live database afterwards.
 9. After another `npm run deploy`, the scores from step 4 are still there (deploy never touches the database).
 
+## Weekly board (#65)
+Test on the live site after `npm run deploy`. Remove any test scores afterwards.
+1. The side panel has three tabs: Yours, All time, Weekly. Each shows a top 10; Yours is unchanged. `<site>/api/scores.php` shows `scores`, `weekly` and `weeklyCurrent`.
+2. After deploying, the scores that were there before are still in All time.
+3. Finish a game that makes the weekly top 10 but not the all-time one: a name is asked, and after Submit it shows in Weekly.
+4. In a new week (after Monday 00:00 UTC), the first submitted score, even a low one, is accepted, and Weekly then shows only it. All time keeps the old scores. If nobody plays for a week, Weekly keeps showing the last played week's board until someone submits.
+
 ## Custom colors mod (#61)
 1. Run `npm run setup`, `npm run serve`, open http://localhost:8000/. Mods, Add Mod: add Custom Colors from the list, Reload, start a game. The console shows `[custom-colors] loaded; 4 color(s)` and a "Colors" button appears top right.
 2. Open Colors. Press + up to 10 and - down to 1: the number of pickers follows. With 1 color all blocks are that color; next-block preview matches.

@@ -35,7 +35,7 @@ Default mods:
 The side panel has two tabs.
 
 - **Yours** is your personal top 10. It's saved in your browser, best score first, and keeps up to 10 games. It works offline, but clearing your browser's site data erases it.
-- **Everyone** is the shared top 10 from all players. When a game ends with a score that makes the list, you're asked for a name and can Submit it. You can submit once every 15 seconds. If the shared list can't be reached, it says so, and your personal top 10 still records the score.
+- **All time** and **Weekly** are the shared top 10s from all players. The weekly board starts over on the first game played after Monday 00:00 UTC. When a game ends with a score that makes the list, you're asked for a name and can Submit it. You can submit once every 15 seconds. If the shared list can't be reached, it says so, and your personal top 10 still records the score.
 
 ## License
 
