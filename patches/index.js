@@ -323,4 +323,16 @@ module.exports = [
     replace: "",
     description: "Remove the empty grey bar under the leaderboard (#80)",
   },
+  {
+    file: "main.html",
+    find: '<meta charset="utf-8" />',
+    replace: '<meta charset="utf-8" />\n\t<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">\n\t<link rel="stylesheet" type="text/css" href="mobile.css">',
+    description: "Mobile layout: viewport and phone styles (#84)",
+  },
+  {
+    file: "main.html",
+    find: "</center>",
+    replace: "</center>\n\n\t<script src=\"mobile.js\"></script>",
+    description: "Mobile layout: scale the game box to the screen (#84)",
+  },
 ];

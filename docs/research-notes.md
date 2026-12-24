@@ -52,3 +52,12 @@ Source: reading the loader and `sketch.js` as built by the setup script. Marked 
 
 ## Controls (original game)
 Left/Right move, Up spins, Down moves faster, Shift/Ctrl move sideways faster, P pauses.
+
+## Mobile layout (#84)
+Measured on sandtris.com on 2026-12-24 and reproduced with our own CSS/JS (`site-files/mobile.css`, `site-files/mobile.js`).
+- The original's home page uses a viewport of `width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no`. At 610px or less it shows one column, hides both side columns, and scales the game box (and the title) by `min(1, window.innerWidth / 615)`. We do the same.
+- Our page is the game in an iframe (`index.html`), so the viewport meta goes on both the wrapper and `main.html`. The iframe's width is the phone's width, so `window.innerWidth` inside it is the scale input.
+- The scaled box keeps its full unscaled size in the page layout. We scale from its top left and centre it with a left margin of `(100vw - 610px * scale) / 2`; the script sets the wrapper height to the scaled height, so there is no big empty scroll area.
+- Centring with `left: 50%` plus a negative margin on the unscaled box came out about 40px off; the margin approach above does not.
+- The dialogs (Start, About, Pause, Game over, Mods) are absolutely placed inside the game box, which the scale transform makes their containing block, so they shrink with it. All of them fit at 390x844 and 375x550.
+- Checked in headless Edge over the DevTools protocol (mobile emulation + touch): at 390 wide the box is at x=1.6, 387x425; at 1400x900 the desktop layout is unchanged (box 610x670 at x=395).
