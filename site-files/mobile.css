@@ -1,0 +1,29 @@
+/* Mobile layout (#84): phones, 610px wide or less. mobile.js sets --mscale and the "mobile" class. */
+@media (max-width: 610px) {
+  html, body {
+    overflow-x: hidden;
+  }
+
+  #sandtrislogo {
+    font-size: calc(36px * var(--mscale, 1));
+    height: calc(50px * var(--mscale, 1));
+  }
+
+  /* One column. The game box keeps its full layout size and is scaled from its top left corner;
+     the left margin centres the scaled box. */
+  #main2 {
+    display: block;
+    width: auto;
+  }
+
+  /* The credits/game buttons and the leaderboard stay off the phone screen. */
+  #main2 > .adsbox {
+    display: none;
+  }
+
+  #cnv {
+    transform: scale(var(--mscale, 1));
+    transform-origin: top left;
+    margin-left: calc((100vw - 610px * var(--mscale, 1)) / 2);
+  }
+}

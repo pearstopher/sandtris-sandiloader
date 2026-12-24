@@ -184,3 +184,11 @@ The mod is `extra-mods/dark-blue-field.js`, hosted with the game but not in the 
 2. Paste the link in the add-by-link box and press Add link: it appears with a Delete button, author Christopher Snow linking to https://github.com/pearstopher, and the game reloads with the play field background dark blue (before the first block lands, and during play).
 3. Reload the page: it is still there and still dark blue.
 4. Press Delete: it disappears from the list and the background goes back to the normal dark brown after the game reloads.
+
+## Mobile layout (#84)
+On a phone (or a browser window 610px wide or less):
+1. Open the game: the SANDTRIS+ title is centred at the top, and the whole game box (field, next block, time, lines, score, level) is visible and centred. You cannot scroll sideways, and there is no large empty area to scroll down into.
+2. The credits/game buttons and the leaderboard are not shown.
+3. Press START, ABOUT, then Pause (P or the keyboard): each screen fits inside the game box. Let a game end: the Game over screen fits too.
+4. Turn the phone sideways and back: the box rescales to fit.
+5. Open it in a wide desktop window: the three-column layout is unchanged.
