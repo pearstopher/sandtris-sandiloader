@@ -61,3 +61,11 @@ Results:
 4. Hold Down: the block falls faster. Watch the sand: grains slide sideways more often than at normal speed; while Up is held there is no extra scatter.
 5. Left/Right still move, P still pauses. Switch tab/window while holding a key: speed returns to normal.
 6. Delete the mod and refresh: Up spins on press and the game behaves as before.
+
+## Custom shapes mod (#13)
+1. Run `npm run setup`, `npm run serve`, open http://localhost:8000/ with the console open. Add the mod by URL: http://localhost:8000/mods/custom-shapes.js. Refresh and start a game. The console shows `[custom-shapes] loaded; 0 saved shape(s)` and a "Shapes" button appears top right.
+2. Click Shapes. Click cells to pick 4 (clicking a picked cell un-picks it; a 5th click does nothing). Save with fewer or more than 4 cells shows an error.
+3. Save a shape. It appears in the list below with a Remove button.
+4. Play on: the new shape appears now and then, in play and in the "next" preview. It moves left/right, spins with Up (stays inside the field), falls, turns to sand and clears lines like the others.
+5. Refresh and start a game: the shape is still saved (console shows 1 saved shape).
+6. Remove the shape, also while one is falling. The game does not crash and it no longer spawns. Refresh: it stays removed.
