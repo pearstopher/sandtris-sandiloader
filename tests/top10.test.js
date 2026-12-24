@@ -91,3 +91,11 @@ test("the personal list is unaffected when the server fails", async () => {
   await assert.rejects(top10.fetchShared(async () => { throw new Error("offline"); }, "u"));
   assert.deepStrictEqual(top10.load(s).map((e) => e.score), [40]);
 });
+
+test("modsOn is true only when some saved mod is enabled", () => {
+  const withMods = (v) => ({ getItem: () => v });
+  assert.strictEqual(top10.modsOn(withMods(JSON.stringify([{ enabled: false }, null]))), false);
+  assert.strictEqual(top10.modsOn(withMods(JSON.stringify([{ enabled: false }, { enabled: true }]))), true);
+  assert.strictEqual(top10.modsOn(withMods(null)), false);
+  assert.strictEqual(top10.modsOn(withMods("not json")), false);
+});
