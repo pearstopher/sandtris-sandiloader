@@ -42,11 +42,15 @@ This replaces older steps below that mention Add Mod, a checkbox, delete-all or 
 Ignore "Reload to apply" and refresh steps for mods elsewhere in this file.
 1. Press Mods and switch a mod on: the game reloads by itself, the Mods screen is still open, and the mod works.
 2. Add a mod by link: it is running without a manual reload.
-3. Disable all mods in the sidebar switches every mod off.
+3. Disable mods in the sidebar switches every mod off.
 
 ## Done button (#54)
 1. The Mods screen closes with one Done button.
 2. Open the game in two tabs. Switch a mod in one: the other shows the same On/Off.
+
+## Sidebar layout (#58)
+1. Every left sidebar button label is on one line.
+2. The credits sit at the bottom of the sidebar.
 
 ## Credits sidebar (#34)
 1. The left sidebar says Credits and shows no ads.

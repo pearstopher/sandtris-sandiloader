@@ -59,7 +59,7 @@
     disable.href = "./?disable-mods"
     disable.target = "_top"
     disable.className = "bluebutton shortButton sidebarButton sidebarLink"
-    disable.textContent = "Disable all mods"
+    disable.textContent = "Disable mods"
 
     const fullscreen = button("bluebutton", "Fullscreen", () => {
         if (document.fullscreenElement) document.exitFullscreen()
