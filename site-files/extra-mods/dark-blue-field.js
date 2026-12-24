@@ -1,4 +1,4 @@
-// Dark Blue Field: a tiny test mod (#68). It is NOT in mod-catalog.json, so it is only ever
+// Dark Blue Field: a tiny test mod (#68). It is NOT in default-mods.json, so it is only ever
 // added by pasting its link in the Mods screen. Used to test adding by link and deleting.
 // Effect: the play-field background (the game's gridBG color) becomes dark blue.
 

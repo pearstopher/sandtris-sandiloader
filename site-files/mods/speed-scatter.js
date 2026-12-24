@@ -151,8 +151,8 @@ if (typeof module !== "undefined") {
 function GetManifest() {
     return {
         name: "Speed and Scatter",
-        description: "Hold up to slow the fall, tap up to spin, down to speed up. Fast blocks splash, slow ones clump.",
-        author: "Christopher Snow",
+        description: "Hold the up arrow to slow blocks and land them gently. Hold down to smash.",
+        author: "Pearstopher",
         websiteURL: "https://github.com/pearstopher",
         takeToWebsite: false,
         imageURL: "favicon.png",

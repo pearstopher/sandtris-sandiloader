@@ -3,20 +3,26 @@ const test = require("node:test");
 const assert = require("node:assert");
 const fs = require("fs");
 const path = require("path");
-const catalog = require("../site-files/mod-catalog.json");
+const { buildCatalog } = require("../scripts/lib/catalog");
+const defaults = require("../default-mods.json");
 
-test("the mod list includes our mods, matching their manifests (#33)", () => {
+test("the mod list takes each mod's details from its manifest (#33)", () => {
   const dir = path.join(__dirname, "..", "site-files", "mods");
-  for (const file of fs.readdirSync(dir)) {
-    const code = fs.readFileSync(path.join(dir, file), "utf8");
-    const manifest = new Function("module", `${code}\nreturn GetManifest()`)(undefined);
-    const item = catalog.find((m) => m.file === `mods/${file}`);
-    assert.ok(item, file);
-    assert.strictEqual(item.uuid, manifest.uuid);
-    assert.strictEqual(item.name, manifest.name);
-    // A version mismatch is what makes the list offer an update (#40).
-    assert.deepStrictEqual(item.version, manifest.modVersion);
+  const ours = buildCatalog(
+    defaults.filter((d) => d.file.startsWith("mods/")),
+    (file) => fs.readFileSync(path.join(__dirname, "..", "site-files", file), "utf8"),
+  );
+  assert.strictEqual(ours.length, fs.readdirSync(dir).length); // every one of our mods is listed
+  for (const m of ours) {
+    assert.ok(m.uuid && m.name && m.description && m.author && m.version, m.file);
+    assert.match(m.url, /^https:\/\//);
   }
+});
+
+test("settings in the default list win over the manifest", () => {
+  const code = `function GetManifest() { return { uuid: "u", name: "N", description: "d", author: "a", websiteURL: "w", modVersion: [1, 0, 0] } }`;
+  const [m] = buildCatalog([{ file: "x.js", url: "https://example.com" }], () => code);
+  assert.deepStrictEqual([m.name, m.author, m.url], ["N", "a", "https://example.com"]);
 });
 
 test("updating the list leaves it open to further adds (#33)", () => {
@@ -57,7 +63,4 @@ test("each row carries its author and link; only web links are kept (#60)", () =
     ["Zed", ""],
     ["Yan", "https://example.com/y"],
   ]);
-  for (const m of catalog) {
-    assert.ok(m.author && /^https:\/\//.test(m.url), m.name);
-  }
 });

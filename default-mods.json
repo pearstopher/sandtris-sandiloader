@@ -1,0 +1,15 @@
+[
+  { "file": "mods/speed-scatter.js" },
+  { "file": "mods/custom-shapes.js" },
+  { "file": "mods/custom-colors.js" },
+  {
+    "file": "modBrowser/data/staticpowder.js",
+    "description": "Sand does not slide sideways.",
+    "url": "https://github.com/minidogg/sandtris-sandiloader"
+  },
+  {
+    "file": "modBrowser/data/morecolors.js",
+    "description": "Adds more block colors.",
+    "url": "https://github.com/minidogg/sandtris-sandiloader"
+  }
+]

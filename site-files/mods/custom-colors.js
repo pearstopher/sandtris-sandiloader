@@ -95,8 +95,8 @@ if (typeof module !== "undefined") {
 function GetManifest() {
     return {
         name: "Custom Colors",
-        description: "Choose how many block colors there are (1 to 10) and pick each one.",
-        author: "Christopher Snow",
+        description: "Add and edit block colors.",
+        author: "Pearstopher",
         websiteURL: "https://github.com/pearstopher",
         takeToWebsite: false,
         imageURL: "favicon.png",

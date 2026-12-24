@@ -7,6 +7,8 @@ const path = require("path");
 const { execFileSync } = require("child_process");
 const { applyPatches } = require("./lib/patch");
 const { buildInfoScript } = require("./lib/buildinfo");
+const { buildCatalog } = require("./lib/catalog");
+const defaultMods = require("../default-mods.json");
 const patches = require("../patches");
 
 const REPO = "https://github.com/minidogg/sandtris-sandiloader.git";
@@ -58,6 +60,10 @@ function main() {
   // Our own files (site-files/) are copied in as-is.
   const own = path.join(root, "site-files");
   if (fs.existsSync(own)) fs.cpSync(own, site, { recursive: true });
+
+  // The mod list is generated, so a mod's manifest is the only place to edit its details.
+  const catalog = buildCatalog(defaultMods, (file) => fs.readFileSync(path.join(site, file), "utf8"));
+  fs.writeFileSync(path.join(site, "mod-catalog.json"), JSON.stringify(catalog, null, 2) + "\n");
 
   const version = require("../package.json").version || "0.0.0";
   const builtAt = new Date().toISOString();

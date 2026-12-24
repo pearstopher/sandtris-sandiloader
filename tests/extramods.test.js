@@ -3,7 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert");
 const fs = require("fs");
 const path = require("path");
-const catalog = require("../site-files/mod-catalog.json");
+const defaults = require("../default-mods.json");
 
 const dir = path.join(__dirname, "..", "site-files", "extra-mods");
 
@@ -15,7 +15,7 @@ for (const file of fs.readdirSync(dir)) {
     for (const key of ["name", "description", "author", "websiteURL", "imageURL", "uuid", "modVersion"]) {
       assert.ok(manifest[key], key);
     }
-    assert.ok(!catalog.some((m) => m.file.includes(file) || m.uuid === manifest.uuid));
+    assert.ok(!defaults.some((m) => m.file.includes(file)));
   });
 
   test(`${file} sets the field color`, () => {
