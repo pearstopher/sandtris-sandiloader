@@ -1,18 +1,44 @@
 # Development
 
-## One-time setup
-- Node.js (`winget install OpenJS.NodeJS.LTS`), Git and Python (for the local server).
+This repo holds only a setup script and patches. It never contains Sandiloader or Sandtris files; `npm run setup` fetches Sandiloader and builds a local copy with our changes applied. Everything under `build/` is generated and git-ignored. Never commit it.
 
-## Build and run
-1. `npm run setup` fetches Sandiloader (pinned commit 712ec35) into `build/upstream`, copies it to `build/site` and applies `patches/index.js`. Safe to re-run; it gives the same result.
-2. `npm run serve`, then open http://localhost:8000/ (not `main.html`).
+## One-time setup
+1. Install Node.js (`winget install OpenJS.NodeJS.LTS`), Git and Python (Python is only used for the local web server).
+2. Clone the repo and open a terminal in its folder. There are no dependencies, so no `npm install` is needed.
+3. Check the install works: `npm test` (all tests should pass).
+
+## Build
+`npm run setup`
+- Clones Sandiloader at a pinned commit (712ec35) into `build/upstream`.
+- Copies it to `build/site` and applies the patches from `patches/index.js`.
+- Safe to re-run; it gives the same result each time.
+- Ends with a line like `Built build/site from 712ec35 (40 files, 0 patches).`
+
+## Run locally
+`npm run serve`, then open http://localhost:8000/ (not `main.html`). Stop it with Ctrl+C.
 
 ## Edit-and-test loop
-- Add or change a change in `patches/index.js` (`{ file, find, replace, description }`; `find` must match exactly once and should quote as little upstream code as possible).
-- `npm test`, `npm run setup`, refresh the browser.
+1. Add or change an entry in `patches/index.js`. Each is `{ file, find, replace, description }`. `find` must match exactly once in the upstream file, and should quote as little upstream code as possible.
+2. `npm test` for the logic (patch engine in `scripts/lib/patch.js`, tests in `tests/`).
+3. `npm run setup`, then refresh the browser (hard refresh, Ctrl+F5, if it looks unchanged).
+4. For anything only the browser can show, follow the steps in `docs/manual-tests.md`.
+
+## Layout
+| Path | What it is |
+|---|---|
+| `scripts/setup.js` | Fetches upstream, copies it, applies patches. |
+| `scripts/lib/patch.js` | Patch logic, unit tested without network. |
+| `patches/index.js` | The list of changes to Sandiloader. |
+| `tests/` | Unit tests (`node --test`). |
+| `docs/` | Research notes and manual tests. |
+| `build/` | Generated output (git-ignored). |
 
 ## Troubleshooting
 | Problem | Fix |
 |---|---|
 | `Setup failed: Patch "..." no longer applies` | Upstream text differs from `find`; update the patch. |
 | `Setup failed` from git | Check your network, or delete `build/upstream` and re-run. |
+| `npm run serve` says `python` not found | Install Python, or use another static server on `build/site` (e.g. `npx http-server build/site -p 8000`). |
+| Port 8000 already in use | Stop the other server, or run `python -m http.server 8001 --directory build/site`. |
+| Browser shows old behaviour after a change | You didn't re-run `npm run setup`, or the page is cached: hard refresh. |
+| Game page is blank or 404 | Open http://localhost:8000/, not a `main.html` URL, and check `build/site` exists. |
