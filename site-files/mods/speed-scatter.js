@@ -90,9 +90,9 @@ function GetManifest() {
         name: "Speed and Scatter",
         description: "Hold up to slow the fall, tap up to spin, down to speed up. Faster means more scatter.",
         author: "me",
-        websiteURL: "",
+        websiteURL: "https://github.com/pearstopher/sandtris-sandiloader",
         takeToWebsite: false,
-        imageURL: "",
+        imageURL: "favicon.png",
         modVersion: [1, 0, 0],
         uuid: "c2d1f0a4-7a3e-4f6b-9b52-5e8a1d3c7f90",
     }

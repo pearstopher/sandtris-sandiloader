@@ -48,5 +48,6 @@ Each time: `npm run deploy`. It rebuilds, then uploads to that folder, overwriti
 | `Setup failed` from git | Check your network, or delete `build/upstream` and re-run. |
 | `npm run serve` says `python` not found | Install Python, or use another static server on `build/site` (e.g. `npx http-server build/site -p 8000`). |
 | Port 8000 already in use | Stop the other server, or run `python -m http.server 8001 --directory build/site`. |
+| A mod fails to add with a "maliformed manifest" alert | Every manifest field, including `websiteURL` and `imageURL`, must be non-empty. |
 | Browser shows old behaviour after a change | You didn't re-run `npm run setup`, or the page is cached: hard refresh. |
 | Game page is blank or 404 | Open http://localhost:8000/, not a `main.html` URL, and check `build/site` exists. |
