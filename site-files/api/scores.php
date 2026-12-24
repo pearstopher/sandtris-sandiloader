@@ -8,7 +8,8 @@ const MAX_SCORE = 10000000;
 const MAX_LINES = 100000;
 const MIN_SECONDS_BETWEEN = 15;
 const MAX_PER_HOUR = 20;
-const KEEP = 10;
+
+require __DIR__ . '/boards.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -48,12 +49,6 @@ function open_db(): PDO {
     return $db;
 }
 
-function top_scores(PDO $db): array {
-    $rows = $db->query('SELECT name, score, lines FROM scores ORDER BY score DESC, id ASC LIMIT ' . KEEP)
-        ->fetchAll(PDO::FETCH_ASSOC);
-    return array_map(fn($r) => ['name' => $r['name'], 'score' => (int)$r['score'], 'lines' => (int)$r['lines']], $rows);
-}
-
 /** Trims, drops control characters and cuts to the maximum length; null if nothing is left. */
 function clean_name(mixed $name): ?string {
     if (!is_string($name)) {
@@ -80,7 +75,7 @@ try {
     $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
     if ($method === 'GET') {
-        reply(200, ['scores' => top_scores($db)]);
+        reply(200, board_reply($db, time()));
     }
     if ($method !== 'POST') {
         header('Allow: GET, POST');
@@ -112,10 +107,9 @@ try {
     $insert = $db->prepare('INSERT INTO scores (name, score, lines, who, at) VALUES (?, ?, ?, ?, ?)');
     $insert->execute([$name, $score, $lines, $who, $now]);
 
-    // Keep the table small: only the best scores are ever shown.
-    $db->exec('DELETE FROM scores WHERE id NOT IN (SELECT id FROM scores ORDER BY score DESC, id ASC LIMIT 200)');
+    prune_scores($db);
 
-    reply(200, ['scores' => top_scores($db)]);
+    reply(200, board_reply($db, $now));
 } catch (Throwable $e) {
     reply(500, ['error' => 'Server error']);
 }

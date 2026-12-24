@@ -56,20 +56,32 @@
     return String(name == null ? "" : name).replace(/[\u0000-\u001f\u007f\s]+/g, " ").trim().slice(0, MAX_NAME);
   }
 
+  function cleanList(list) {
+    return (Array.isArray(list) ? list : []).filter(function (e) { return e && typeof e.score === "number"; }).slice(0, MAX);
+  }
+
+  /** Would this score make a board? Needs the server's reply: { scores, weekly, weeklyCurrent }. */
+  function qualifiesAny(data, score) {
+    if (!data) return false;
+    // A weekly board left over from an earlier week is replaced by the first new run, so any score fits.
+    var weekly = score > 0 && (!data.weeklyCurrent || qualifies(data.weekly, score));
+    return weekly || qualifies(data.scores, score);
+  }
+
   function readScores(res) {
     if (!res || !res.ok) throw new Error("server said " + (res && res.status));
     return res.json().then(function (body) {
       if (!body || !Array.isArray(body.scores)) throw new Error("unreadable reply");
-      return body.scores.filter(function (e) { return e && typeof e.score === "number"; }).slice(0, MAX);
+      return { scores: cleanList(body.scores), weekly: cleanList(body.weekly), weeklyCurrent: body.weeklyCurrent !== false };
     });
   }
 
-  /** Fetch the shared list. fetchFn is the browser's fetch (or a fake in tests); rejects on any failure. */
+  /** Fetch the shared boards. fetchFn is the browser's fetch (or a fake in tests); rejects on any failure. */
   function fetchShared(fetchFn, url) {
     return Promise.resolve().then(function () { return fetchFn(url, { cache: "no-store" }); }).then(readScores);
   }
 
-  /** Send one score; resolves to the new shared list. */
+  /** Send one score; resolves to the new boards. */
   function submitShared(fetchFn, url, entry) {
     var name = cleanName(entry.name);
     if (!name) return Promise.reject(new Error("name is empty"));
@@ -107,12 +119,12 @@
 
   var api = {
     KEY: KEY, MAX: MAX, API: API, addScore: addScore, load: load, record: record, render: render,
-    modsOn: modsOn, qualifies: qualifies, cleanName: cleanName, fetchShared: fetchShared, submitShared: submitShared,
+    modsOn: modsOn, qualifies: qualifies, qualifiesAny: qualifiesAny, cleanName: cleanName, fetchShared: fetchShared, submitShared: submitShared,
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") {
-    var shared = null; // last list from the server; null = not loaded or unreachable
+    var shared = null; // last reply from the server ({scores, weekly, weeklyCurrent}); null = not loaded or unreachable
     var pending = null; // the finished game waiting for a name
     var tabs = {};
     // Mods only take effect when the game starts, so what was on at load is what ran (#64).
@@ -127,21 +139,30 @@
 
     function select(which) {
       // While a name is wanted, the form takes the place of the shared list.
-      var asking = which === "all" && pending;
+      var asking = which !== "mine" && pending;
       document.getElementById("leaderboard-list").style.display = which === "mine" ? "" : "none";
       document.getElementById("shared-list").style.display = which === "all" && !asking ? "" : "none";
+      document.getElementById("weekly-list").style.display = which === "week" && !asking ? "" : "none";
       document.getElementById("shared-form").style.display = asking ? "" : "none";
-      ["mine", "all"].forEach(function (k) {
+      ["mine", "all", "week"].forEach(function (k) {
         tabs[k].className = "shortButton " + (k === which ? "greenbutton" : "bluebutton");
       });
     }
 
     function showShared(note) {
-      var box = document.getElementById("shared-list");
-      if (!box) return;
-      if (shared) { render(document, shared, "shared-list", function (e) { return e.name; }); return; }
-      box.textContent = "";
-      box.appendChild(el("p", { textContent: note || "Loading..." }));
+      var name = function (e) { return e.name; };
+      if (shared) {
+        render(document, shared.scores, "shared-list", name);
+        // After a quiet week the old board is still stored, but it is not this week's.
+        render(document, shared.weeklyCurrent ? shared.weekly : [], "weekly-list", name);
+        return;
+      }
+      ["shared-list", "weekly-list"].forEach(function (id) {
+        var box = document.getElementById(id);
+        if (!box) return;
+        box.textContent = "";
+        box.appendChild(el("p", { textContent: note || "Loading..." }));
+      });
     }
 
     function refreshShared() {
@@ -159,10 +180,12 @@
       var box = document.getElementById("leaderboard-list");
       if (!box || document.getElementById("shared-list")) return;
       tabs.mine = el("button", { type: "button", textContent: "Yours", onclick: function () { this.blur(); select("mine"); } });
-      tabs.all = el("button", { type: "button", textContent: "Everyone", onclick: function () { this.blur(); select("all"); } });
+      tabs.all = el("button", { type: "button", textContent: "All time", onclick: function () { this.blur(); select("all"); } });
+      tabs.week = el("button", { type: "button", textContent: "Weekly", onclick: function () { this.blur(); select("week"); } });
       var bar = document.getElementById("top10-tabs");
-      if (bar) bar.append(tabs.mine, tabs.all);
+      if (bar) bar.append(tabs.mine, tabs.all, tabs.week);
       var list = el("div", { id: "shared-list" });
+      var weekly = el("div", { id: "weekly-list" });
       var name = el("input", { type: "text", id: "shared-name", maxLength: MAX_NAME, placeholder: "your name" });
       var status = el("p", { id: "shared-status" });
       var send = el("button", { type: "button", className: "greenbutton shortButton", textContent: "Submit" });
@@ -172,7 +195,8 @@
       // Typing a name must not move or pause the game.
       ["keydown", "keyup", "keypress"].forEach(function (t) { form.addEventListener(t, function (e) { e.stopPropagation(); }); });
       box.parentNode.insertBefore(list, box.nextSibling);
-      list.parentNode.insertBefore(form, list.nextSibling);
+      list.parentNode.insertBefore(weekly, list.nextSibling);
+      list.parentNode.insertBefore(form, weekly.nextSibling);
 
       function done() { pending = null; select("all"); }
       skip.onclick = done;
@@ -180,8 +204,8 @@
         if (!pending) return;
         status.textContent = "Sending...";
         send.disabled = true;
-        submitShared(fetch.bind(window), API, { name: name.value, score: pending.score, lines: pending.lines }).then(function (list) {
-          shared = list;
+        submitShared(fetch.bind(window), API, { name: name.value, score: pending.score, lines: pending.lines }).then(function (data) {
+          shared = data;
           status.textContent = "";
           done();
           showShared();
@@ -201,7 +225,7 @@
         render(document, record(localStorage, score, lines, new Date().toISOString()));
         // Ask the server for its list, so we know whether this score belongs on it.
         refreshShared().then(function () {
-          if (!shared || !qualifies(shared, score)) return;
+          if (!qualifiesAny(shared, score)) return;
           pending = { score: score, lines: lines };
           document.getElementById("shared-status").textContent = "";
           select("all");

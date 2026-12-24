@@ -44,7 +44,7 @@ module.exports = [
     file: "style.css",
     find: "#leaderboard-list{",
     replace:
-      "#top10-tabs button{\n  margin: 0 4px 8px;\n  padding: 5px;\n}\n\n#shared-list{\n  height: 550px;\n}\n\n#shared-list p, #shared-form p{\n  font-size: 12px;\n  line-height: 1.6;\n}\n\n#shared-form input{\n  width: 170px;\n  margin-bottom: 6px;\n}\n\n#leaderboard-list{",
+      "#top10-tabs button{\n  margin: 0 2px 8px;\n  padding: 5px;\n}\n\n#shared-list, #weekly-list{\n  height: 550px;\n}\n\n#shared-list p, #weekly-list p, #shared-form p{\n  font-size: 12px;\n  line-height: 1.6;\n}\n\n#shared-form input{\n  width: 170px;\n  margin-bottom: 6px;\n}\n\n#leaderboard-list{",
     description: "Style the shared top 10 and its name form (#15)",
   },
   {

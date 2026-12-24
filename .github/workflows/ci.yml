@@ -18,7 +18,9 @@ jobs:
         run: npm test
         timeout-minutes: 5
       - name: Check the PHP endpoint for syntax errors
-        run: php -l site-files/api/scores.php
+        run: |
+          php -l site-files/api/scores.php
+          php -l site-files/api/boards.php
         timeout-minutes: 2
       - name: Build local copy (setup)
         run: npm run setup
