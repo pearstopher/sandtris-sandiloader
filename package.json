@@ -6,6 +6,7 @@
   "scripts": {
     "setup": "node scripts/setup.js",
     "serve": "python -m http.server 8000 --directory build/site",
+    "deploy": "node scripts/setup.js && node scripts/deploy.js",
     "test": "node --test tests/"
   }
 }

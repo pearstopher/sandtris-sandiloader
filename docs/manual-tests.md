@@ -15,6 +15,13 @@ Results:
   Step 2: fail – <what I saw, and when>
 ```
 
+## Hosted copy (#14)
+1. Run `npm run deploy`. It ends with "Uploaded to ...".
+2. Open the live address (with the trailing slash) and hard refresh. Click Start: the game starts with sound.
+3. Add the speed mod by its full URL (`<live address>mods/speed-scatter.js`) and refresh: it loads.
+4. Open the mod browser from the game: the list and font load.
+5. The top 10 keeps a score across a refresh.
+
 ## Setup script (#1)
 1. Run `npm run setup`. Expect "Built build/site from 712ec35 ...".
 2. Run `npm run serve` and open http://localhost:8000/. The Sandiloader page loads.

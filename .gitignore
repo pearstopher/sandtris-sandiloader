@@ -4,6 +4,7 @@ upstream/
 build/
 
 # Secrets
+deploy.config.json
 .env
 .env.*
 !.env.example

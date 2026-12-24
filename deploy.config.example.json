@@ -1,0 +1,4 @@
+{
+  "session": "name of your saved WinSCP session",
+  "remoteDir": "example.com/sandtris"
+}

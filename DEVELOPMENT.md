@@ -17,6 +17,13 @@ This repo holds only a setup script and patches. It never contains Sandiloader o
 ## Run locally
 `npm run serve`, then open http://localhost:8000/ (not `main.html`). Stop it with Ctrl+C.
 
+## Deploy
+The live copy runs on a shared web host (SFTP with a password; PHP 8.3 with SQLite, checked 2026-12-24).
+
+One-time: install WinSCP (`winget install WinSCP.WinSCP`), save a session with its password, then copy `deploy.config.example.json` to `deploy.config.json` (git-ignored) and fill in the session name and server folder.
+
+Each time: `npm run deploy`. It rebuilds, then uploads to that folder, overwriting files. It never deletes anything on the server, so a removed or renamed file has to be deleted by hand.
+
 ## Edit-and-test loop
 1. Add or change an entry in `patches/index.js`. Each is `{ file, find, replace, description }`. `find` must match exactly once in the upstream file, and should quote as little upstream code as possible.
 2. `npm test` for the logic (patch engine in `scripts/lib/patch.js`, tests in `tests/`).
