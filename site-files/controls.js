@@ -53,8 +53,13 @@
         window.startGame()
     })
 
-    const note = document.createElement("p")
-    note.textContent = "If a mod breaks the game, add ?disable-mods to the address."
+    // A plain link (#52): index.html switches every mod off before loading the game, so it works
+    // even when a mod has broken this page.
+    const disable = document.createElement("a")
+    disable.href = "./?disable-mods"
+    disable.target = "_top"
+    disable.className = "bluebutton shortButton sidebarButton sidebarLink"
+    disable.textContent = "Disable all mods"
 
     const fullscreen = button("bluebutton", "Fullscreen", () => {
         if (document.fullscreenElement) document.exitFullscreen()
@@ -77,5 +82,5 @@
     }, 200)
     applyMute()
 
-    sidebar.prepend(section("GAME", pause, restart, muteButton, fullscreen, note))
+    sidebar.prepend(section("GAME", pause, restart, muteButton, fullscreen, disable))
 })()
