@@ -64,3 +64,221 @@
     pointer-events: none;
   }
 }
+
+/* Buttons, panels and dialogs (#86). Hidden or unchanged above 610px. */
+.panelclose, #mobilebar, .phonehint {
+  display: none;
+}
+
+@media (max-width: 610px) {
+  #main2 {
+    position: relative;
+  }
+
+  /* Pause, Restart, Leaderboard and Credits under the pad; the page is cut to leave room for them. */
+  #mobilebar {
+    display: grid;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 140px;
+    box-sizing: border-box;
+    padding: 10px;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 12px 16px;
+  }
+
+  #mobilebar button {
+    font-size: 18px;
+    padding: 4px;
+    min-height: 44px;
+  }
+
+  /* Leaderboard and Credits: the side columns, full screen and scrollable. */
+  html.panel-credits #main2 > .credits,
+  html.panel-board #main2 > #adsbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    height: auto;
+    box-sizing: border-box;
+    padding: 10px 10px 40px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    z-index: 100;
+    box-shadow: none;
+    font-size: 18px;
+  }
+
+  html.panel-credits #main2 > .credits {
+    display: flex;
+  }
+
+  html.panel-board #main2 > #adsbox {
+    display: block;
+  }
+
+  .panelclose {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    width: 100%;
+    margin: 0 auto 12px;
+    font-size: 20px;
+    padding: 12px;
+  }
+
+  .credits .sidebarButton {
+    font-size: 18px;
+    width: 240px;
+    padding: 12px;
+  }
+
+  /* Pause and Restart live in the button row; Fullscreen is no use where the browser cannot do it. */
+  #pausebutton, #restartbutton, html.nofullscreen .credits .sidebarButton:not(.sidebarLink) {
+    display: none;
+  }
+
+  .credits p {
+    font-size: 16px;
+  }
+
+  #top10-tabs button {
+    font-size: 18px;
+    padding: 10px;
+  }
+
+  #leaderboard-list, #shared-list, #weekly-list {
+    height: auto;
+  }
+
+  #shared-list p, #weekly-list p {
+    font-size: 16px;
+  }
+
+  #adsbox .leaderboard {
+    margin: 0 auto;
+  }
+
+  /* The game-over form: bigger, because it is scaled down with the game box. */
+  .namebox {
+    font-size: 24px;
+    height: 56px;
+    width: 290px;
+    box-sizing: border-box;
+  }
+
+  .submitbutton {
+    font-size: 24px;
+    padding: 12px;
+  }
+
+  #responseBox {
+    font-size: 20px !important;
+  }
+
+  #gameoverpage div[style] {
+    width: 100% !important;
+  }
+
+  /* The Mods screen is moved out of the game box by mobile-panels.js: full screen at normal size. */
+  #modpage {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    height: auto;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    z-index: 100;
+    font-size: 20px;
+    padding: 10px 0 40px;
+    background-color: rgb(67, 59, 50);
+  }
+
+  #modpage .betterBox {
+    text-align: center;
+    width: 94%;
+    height: auto;
+  }
+
+  #modlist, #modList {
+    height: auto;
+  }
+
+  #modlist, #modList {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  #modpage .namebox {
+    flex: 1 1 120px;
+    width: auto !important;
+    min-width: 0;
+    font-size: 18px;
+    height: 48px !important;
+    box-sizing: border-box;
+  }
+
+  #modpage .modItem {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  #modpage .shortButton {
+    font-size: 18px;
+    padding: 12px;
+    margin: 6px 2px;
+  }
+
+  /* In-page confirm and info dialogs. */
+  .gameDialog {
+    box-sizing: border-box;
+    width: calc(100vw - 40px);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+  }
+
+  .gameDialog .shortButton {
+    min-width: 90px;
+    padding: 12px;
+  }
+
+  /* Custom Shapes and Custom Colors: in the page, below the buttons, not over the title. */
+  .modpanel {
+    position: static !important;
+    display: block;
+    width: fit-content;
+    max-width: 94vw;
+    box-sizing: border-box;
+    margin: 12px auto;
+    font-size: 16px !important;
+  }
+
+  .modpanel button {
+    font-size: 16px !important;
+    padding: 10px 14px !important;
+  }
+
+  .modpanel input {
+    max-width: 100%;
+  }
+
+  /* About: no keyboard-only table on a phone. */
+  .kbtable {
+    display: none;
+  }
+
+  .phonehint {
+    display: block;
+  }
+}

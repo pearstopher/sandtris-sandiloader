@@ -15,6 +15,8 @@ Sandtris is Tetris where landed blocks turn into sand that piles up and slides. 
 3. P (or the Pause button in the left sidebar) pauses. Restart asks first, then begins a new game.
 4. The left sidebar also has Fullscreen and the credits.
 
+It works on phones too. Buttons under the game steer the block and pause or restart it, and the Leaderboard and Credits buttons open them full screen.
+
 ## Mods
 
 Mods change the game. Press **Mods** on the start screen to see the list.
