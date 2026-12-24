@@ -158,3 +158,9 @@ The PHP endpoint cannot run with `npm run serve`; test it on the live site after
 2. Speed and Scatter and Custom Shapes say "By Christopher Snow" with a link to https://github.com/pearstopher.
 3. Add a mod by link whose manifest has an author and a web link: it shows the author as a link. With no link it shows the name as plain text.
 4. No box needs scrolling to read its text.
+
+## Modded games stay off the leaderboards (#64)
+1. With all mods off, finish a game: it is added to Yours, and Everyone asks for a name if it qualifies.
+2. Press Mods: a note says playing with any mod on disables the leaderboards.
+3. Switch a mod on (the game reloads) and finish a game: nothing is added to Yours, no name is asked.
+4. Switch the mod off again (game reloads) and finish a game: scores are recorded again.

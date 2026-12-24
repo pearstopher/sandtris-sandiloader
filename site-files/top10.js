@@ -31,6 +31,16 @@
     return list;
   }
 
+  /** Is any mod switched on in the saved mod list? Unreadable counts as none. */
+  function modsOn(storage) {
+    try {
+      var mods = JSON.parse(storage.getItem("mods"));
+      return Array.isArray(mods) && mods.some(function (m) { return m && m.enabled; });
+    } catch (e) {
+      return false;
+    }
+  }
+
   // ---- Shared top 10 (#15): a server list; every failure leaves the personal list alone. ----
   var API = "api/scores.php";
   var MAX_NAME = 16;
@@ -97,7 +107,7 @@
 
   var api = {
     KEY: KEY, MAX: MAX, API: API, addScore: addScore, load: load, record: record, render: render,
-    qualifies: qualifies, cleanName: cleanName, fetchShared: fetchShared, submitShared: submitShared,
+    modsOn: modsOn, qualifies: qualifies, cleanName: cleanName, fetchShared: fetchShared, submitShared: submitShared,
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = api;
@@ -105,6 +115,8 @@
     var shared = null; // last list from the server; null = not loaded or unreachable
     var pending = null; // the finished game waiting for a name
     var tabs = {};
+    // Mods only take effect when the game starts, so what was on at load is what ran (#64).
+    var modded = modsOn(localStorage);
 
     function el(tag, props, children) {
       var node = document.createElement(tag);
@@ -185,6 +197,7 @@
     root.Top10 = {
       // Called by the game when it ends.
       onGameOver: function (score, lines) {
+        if (modded) return; // modded games are never recorded
         render(document, record(localStorage, score, lines, new Date().toISOString()));
         // Ask the server for its list, so we know whether this score belongs on it.
         refreshShared().then(function () {

@@ -143,6 +143,7 @@
     const linkRow = make("div", "display:flex;gap:10px;justify-content:center;align-items:center;margin:8px 0;")
     linkRow.append(link, button("greenbutton", "Add link", addLink))
 
+    list.before(make("div", "font-size:12px;color:#fc6;margin:6px 0;", "Playing with any mod on disables the leaderboards."))
     list.style.cssText = "max-height:420px;height:auto;overflow-y:auto;"
     list.after(linkRow)
     document.querySelector("#modpage .refreshWarning").style.display = "none"
