@@ -30,3 +30,9 @@ Results:
 1. Run `npm run setup`, `npm run serve`, open http://localhost:8000/ and click Start.
 2. The game starts; "Please wait a bit for the game to load..." goes away.
 3. Refresh (Ctrl+F5) at least 5 times, clicking Start each time. The game starts every time.
+
+## Added mods are kept (#9)
+1. Run `npm run setup`, `npm run serve`, open http://localhost:8000/. Use the delete-all button if mods are listed.
+2. Add two mods in a row by URL (Add Mod) without refreshing, e.g. http://localhost:8000/mods/examplemod.js and a second mod. Both show in the list.
+3. Refresh. Both are still listed and enabled mods take effect.
+4. Delete the mods one by one, including the last. Refresh: none come back (Example Mod is not re-added).

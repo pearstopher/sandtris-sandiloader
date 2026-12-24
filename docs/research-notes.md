@@ -11,7 +11,7 @@ Fix: in `loader/modloader.js`, directly after `OutsideContextEval(sketchJs)`:
 
 Worked in a short local test; without it the game failed locally and on the hosted site.
 
-## Only the first mod added per page load is saved (fix not tested)
+## Only the first mod added per page load is saved (fix applied in #9, manual test pending)
 Cause: `updateData()` in `loader/modloader.js` reassigns `mods` with `mods.filter(...)`, but `interalApi.mods` still points to the old array.
 Suggested fix: add `interalApi.mods = mods` after the filter line.
 Also check `loader/addModEl.js`: it takes `mods` from `interalApi` when the element is created, so its delete handler can hold a stale array. Read `interalApi.mods` inside the handler.
