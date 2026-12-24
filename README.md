@@ -26,7 +26,7 @@ Mods change the game. Press **Mods** on the start screen to see the list.
 
 Default mods:
 
-- **Speed and Scatter**: Up and Down arrows change how fast blocks fall. A quick tap of Up still spins the block (when you let go). Holding Up slows the fall and does not spin. Holding Down speeds it up. The faster the fall, the more the sand scatters sideways.
+- **Speed and Scatter**: Up and Down arrows change how fast blocks fall. A quick tap of Up still spins the block (when you let go). Holding Up slows the fall and does not spin. Holding Down speeds it up. A block that lands fast splashes its sand wide; one that lands slowly settles in a clump.
 - **Custom Shapes**: adds a Shapes button. Click cells on a 4x4 grid to draw a shape of any size (1 to 16 squares), then Save. Your shapes turn up among the normal ones and can be removed from the same dialog.
 
 ## Leaderboards
