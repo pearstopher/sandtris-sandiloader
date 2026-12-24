@@ -24,6 +24,7 @@ test("the upload script uploads and never deletes", () => {
 test("hidden files and developer docs are not published", () => {
   assert.strictEqual(isPublished(".github/workflows/static.yml"), false);
   assert.strictEqual(isPublished(".gitignore"), false);
+  assert.strictEqual(isPublished(".htaccess"), true);
   assert.strictEqual(isPublished("docs/todo.md"), false);
   assert.strictEqual(isPublished("loader/modloader.js"), true);
 });

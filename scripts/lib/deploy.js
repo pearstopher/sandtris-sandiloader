@@ -26,8 +26,9 @@ function winscpScript({ session, localDir, parent }) {
   ].join("\n");
 }
 
-/** Upstream files the live site doesn't need: hidden files and developer docs. */
+/** Skips hidden files and developer docs, but keeps our own top-level .htaccess. */
 function isPublished(relativePath) {
+  if (relativePath === ".htaccess") return true;
   const parts = relativePath.split("/");
   return !parts.some((p) => p.startsWith(".")) && parts[0] !== "docs";
 }

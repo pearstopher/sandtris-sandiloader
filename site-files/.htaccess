@@ -1,0 +1,8 @@
+# The host's default keeps scripts for 30 days, which hides new deploys.
+# "no-cache" still caches, but checks for a newer copy before using it.
+<IfModule mod_expires.c>
+    ExpiresActive Off
+</IfModule>
+<IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+</IfModule>
