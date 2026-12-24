@@ -1,5 +1,20 @@
 # Manual tests
 
+Serve the game over HTTP (`npm run serve`, then open http://localhost:8000/, not main.html) and keep the browser console open. Each feature issue adds its own steps below.
+
+## Reporting results
+
+Report each manual test like this, so the results can be checked against the logs:
+
+```
+Tested: <feature or issue number>
+Window: <start time> – <end time>
+Build line: <the startup log line, if there is one>
+Results:
+  Step 1: pass
+  Step 2: fail – <what I saw, and when>
+```
+
 ## Setup script (#1)
 1. Run `npm run setup`. Expect "Built build/site from 712ec35 ...".
 2. Run `npm run serve` and open http://localhost:8000/. The Sandiloader page loads.
