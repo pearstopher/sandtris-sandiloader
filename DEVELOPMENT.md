@@ -29,6 +29,7 @@ This repo holds only a setup script and patches. It never contains Sandiloader o
 | `scripts/setup.js` | Fetches upstream, copies it, applies patches. |
 | `scripts/lib/patch.js` | Patch logic, unit tested without network. |
 | `patches/index.js` | The list of changes to Sandiloader. |
+| `site-files/` | Our own browser files (e.g. `top10.js`), copied into `build/site` by setup. |
 | `tests/` | Unit tests (`node --test`). |
 | `docs/` | Research notes and manual tests. |
 | `build/` | Generated output (git-ignored). |

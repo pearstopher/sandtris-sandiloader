@@ -34,4 +34,28 @@ module.exports = [
     replace: 'localStorage.getItem("dev")!==null',
     description: "Only auto-install the example mod in dev mode, so deleted mods stay deleted (#9)",
   },
+  {
+    file: "main.html",
+    find: '<script src="loader/modloader.js" type="module"></script>',
+    replace: '<script src="top10.js"></script>\n\t<script src="loader/modloader.js" type="module"></script>',
+    description: "Load the personal top 10 script (#10)",
+  },
+  {
+    file: "main.html",
+    find: "Weekly Leaderboard",
+    replace: "Your Top 10",
+    description: "Leaderboard heading says Your Top 10 (#10)",
+  },
+  {
+    file: "main.html",
+    find: "Your Rank",
+    replace: "",
+    description: "Remove the unused Your Rank label (#10)",
+  },
+  {
+    file: "sketch.js",
+    find: "function gameOverScore() {",
+    replace: "function gameOverScore() {\n  Top10.onGameOver(score, linesCleared)",
+    description: "Save the score when a game ends (#10)",
+  },
 ];
