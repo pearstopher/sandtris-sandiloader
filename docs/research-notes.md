@@ -24,5 +24,31 @@ Workaround until fixed: refresh between adding mods.
 - `handleReturnMessage()` uses an undefined variable; it should be `reponseBoxEl`.
 - The old server, fanrco.pythonanywhere.com, shows a "Coming Soon" placeholder.
 
+## What mods can change (research for #12 and #13)
+Source: reading the loader and `sketch.js` as built by the setup script. Marked **(unconfirmed)** where only the probe mod (below) can settle it.
+
+### How a mod runs
+- Two ways in, both from the mod file: `RegexCodePatches()` returns `new RegexCodePatch(regex, replacement)` items, applied with `String.replace` to the text of `sketch.js` before it runs (first match only unless the regex has `g`; `$1`, `$&` etc. in the replacement are special). `RunMod()` runs after the game has started, inside a hidden iframe.
+- In `RunMod`, `window` is the iframe. The game's window is `ModApi.window`.
+- Hooks: only `start` exists (fires in `startGame()`, no arguments). There is no per-frame, key, spawn or game-over hook. Anything else needs a code patch that calls `ModApi.dispatchEventToHook(...)`, but that needs the hook registered first (`ModApi.registerHook`), or it throws on `this.hooks[name].forEach`.
+- Patches run in mod order, on the sketch as already patched by our own patches, so regexes must not depend on upstream text we change.
+
+### Game internals that matter
+- Top-level game state is declared with `var`, so it is on `ModApi.window`: `speedf`, `level`, `blockType`, `blockWidth`, `blockHeight`, `blockHueOptions`, `playerBlock`, `grid`, `score`, `t`, `paused`, `gameOver`, `cssExportOptions`. Functions (`Block`, `AddBlock`, `updateLogic`, ...) are also window properties and are looked up at call time, so they can be replaced at runtime. **(unconfirmed)**
+- **Speed:** `GameLogic()` sets `speedf = 0.5 + level * 0.1` every frame. `Block` copies it once into `this.grav` when the block is created, and `update()` adds `this.grav` to `pos.y` each frame. So a mod changes the fall speed of the current block through `ModApi.window.playerBlock.grav`; changing `speedf` only affects the next block and is overwritten each frame.
+- **Down arrow:** `controls()` adds 1 to `pos.y` (and 1 to score) every frame while down is held. It is separate from `grav`.
+- **Up arrow:** `controls()` calls `rotate()` as soon as `keyIsDown(UP_ARROW)` is true (guarded by `rotReset`), i.e. on press, not release. The "spin on quick release, slow while held" behaviour therefore needs a patch of that line in `controls()`. `keyPressed()` exists for `P` only; there is no `keyReleased()`. A mod can add its own `keydown`/`keyup` listeners on `ModApi.window` (works after start), or define `keyReleased` in a patch so p5 picks it up at startup (p5 global mode binds user handlers when it starts; a function added later may be missed **(unconfirmed)**).
+- **Scatter:** there is no scatter setting. Sand moves in `updateLogic()`: a grain falls if the cell below is free; otherwise it slides diagonally down-left/right (a coin flip if both are free), unless the grain is `static`. The only random-looking knob, `cssExportOptions`, is a misleadingly named chance that the next block gets a different colour than the current one; it is unrelated. A scatter mod must patch `updateLogic` (for example a chance to skip the fall, or to slide a few cells) using a variable the mod owns, e.g. `window.scatter`. Sand updates only on frames where `t % 4` is 0 or 2.
+- **Shapes:** `blockType[type][rot]` is 8 numbers: 4 bricks as (x, y) pairs, in 8-pixel units, y pointing up from the origin. `AddBlock`, `Block.update()` collision and `blockWidth`/`blockHeight` all assume exactly 4 bricks, and `blockWidth[type][rot]` / `blockHeight[type][rot]` are the largest x / y of that rotation. New spawns pick `int(random(blockType.length))`, so pushing onto `blockType`, `blockWidth` and `blockHeight` (4 rotations each) is enough for a 4-brick shape; the "next" preview uses the same arrays. A shape with a different number of cells (a 4x4 grid allows 1 to 16) needs patches to the `4` loops in `AddBlock` and `Block.update()`, or a mod that only accepts exactly 4 cells. The grid area is 32x32 pixels, so a 4x4 grid of 8px bricks just fits, but the existing spawn x uses `blockWidth[type][0]`.
+- Block colour is an index into `blockHueOptions` (4 entries); the colour for a block is picked at spawn.
+
+### What hooks can and can't do
+- Can: run code at game start; read and write game globals; replace game functions at runtime; rewrite any part of the sketch text.
+- Can't: get a per-frame, key, spawn, line-clear or game-over callback without patching the sketch to add one; add UI to the page without DOM code (the sandbox iframe is hidden, so use `ModApi.window.document`); depend on another mod (dependencies are not implemented in the loader).
+- Mods persist as source text in localStorage (`mods`), so a mod that stores its own settings (e.g. custom shapes) should use its own localStorage key.
+
+### Probe mod
+`docs/research-probe-mod.js` is a throwaway mod that logs the facts marked unconfirmed (see the file). Steps and expected output are in `docs/manual-tests.md` under "Mod research probe". Update this section with the results.
+
 ## Controls (original game)
 Left/Right move, Up spins, Down moves faster, Shift/Ctrl move sideways faster, P pauses.

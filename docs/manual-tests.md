@@ -44,3 +44,12 @@ Results:
 4. Play several more games with different scores. The list is sorted best first.
 5. Refresh. The same scores are still listed.
 6. After more than 10 games, only the best 10 are shown.
+
+## Mod research probe (#11)
+1. Run `npm run setup`, then copy `docs/research-probe-mod.js` to `build/site/mods/probe.js` (build/ is not committed). Run `npm run serve`.
+2. Open http://localhost:8000/ with the console open (game frame selected). Add the mod by URL: http://localhost:8000/mods/probe.js.
+3. Refresh, click Start. Expect `[probe] globals on game window:` with every name `=object`/`=function`/`=number`, and `[probe] start: grav= ...`.
+4. After 1 second, expect `grav=0.1` still set and `y` increasing slowly.
+5. Press and release the Up arrow. Say whether `[probe] keyReleased fired` (patched in) and `[probe] DOM keyup` both appear.
+6. Play on: report whether the extra flat shape ever appears.
+7. Report the results so they can be added to docs/research-notes.md, then delete the mod.
