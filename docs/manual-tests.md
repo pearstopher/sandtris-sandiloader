@@ -177,3 +177,10 @@ Test on the live site after `npm run deploy`. Remove any test scores afterwards.
 1. Open the game: the browser tab title and the big heading at the top both read SANDTRIS+.
 2. The animated logo on the start and About screens still reads SANDTRIS.
 3. The address, credits and your saved scores and mods are unchanged.
+
+## Test mod added only by link (#68)
+The mod is `extra-mods/dark-blue-field.js`, hosted with the game but not in the mod list. Link on the live site: `https://pearstopher.com/sandtris/extra-mods/dark-blue-field.js`. Locally: `http://localhost:8000/extra-mods/dark-blue-field.js`.
+1. Open the Mods screen: Dark Blue Field is not in the list.
+2. Paste the link in the add-by-link box and press Add link: it appears with a Delete button, author Christopher Snow linking to https://github.com/pearstopher, and the game reloads with the play field background dark blue (before the first block lands, and during play).
+3. Reload the page: it is still there and still dark blue.
+4. Press Delete: it disappears from the list and the background goes back to the normal dark brown after the game reloads.
