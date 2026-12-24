@@ -1,13 +1,16 @@
 // Speed and scatter mod (#12).
 // Up arrow: a quick press spins on release; holding it (LONG_PRESS_MS or more) slows the fall
 // and releasing it does not spin. Down arrow speeds the fall (the game's own down handling
-// still applies). Faster fall = more sand scatter. Defaults: normal speed is the middle.
+// still applies). How a landed block's sand spreads depends on the speed it landed at: fast splashes
+// it wide and then stops, slow slides it gently into a clump, normal is the game's own behaviour.
 
 const LONG_PRESS_MS = 200
 const SLOW_FACTOR = 0.4 // fall speed multiplier while up is held
 const FAST_FACTOR = 2 // fall speed multiplier while down is held
-// Chance per sand update that a grain slides one cell sideways, by speed.
-const SCATTER = { slow: 0, normal: 0.02, fast: 0.08 }
+// Fast landing: each grain is thrown outward this many cells, a few cells per frame.
+const SPLASH = { min: 6, max: 24, step: 3, frames: 20 }
+// Slow landing: each grain may slide this many times, and skips turns so it moves gently.
+const CLUMP = { slides: 3, skip: 0.6 }
 
 // ---- Core logic (no browser needed, unit tested) ----
 
@@ -58,28 +61,85 @@ function fallFactor(mode) {
     return mode === "slow" ? SLOW_FACTOR : mode === "fast" ? FAST_FACTOR : 1
 }
 
-function scatterChance(mode) {
-    return SCATTER[mode] || 0
+// The grains of a block that has just landed, as {cell, x, y}. `shape` is x, y brick pairs and
+// (x, y) the block's bottom-left pixel, as the game's AddBlock takes them.
+function landedGrains(grid, x, y, shape) {
+    const grains = []
+    for (let i = 0; i < shape.length; i += 2) {
+        const left = x + shape[i] * 8, bottom = y - shape[i + 1] * 8
+        for (let dy = 0; dy < 8; dy++) {
+            for (let dx = 0; dx < 8; dx++) {
+                const cell = grid[bottom - dy] && grid[bottom - dy][left + dx]
+                if (cell) grains.push({ cell, x: left + dx, y: bottom - dy })
+            }
+        }
+    }
+    return grains
 }
 
-// Slide a loose grain one cell sideways. Grain format as in the game grid: cell [5] = static.
-// Returns true if the grain moved. `rand` is a function returning 0..1.
-function scatterGrain(grid, x, y, columns, chance, rand) {
+// Grain format as in the game grid: cell [4] = line-check flag, [5] = static.
+function startSplash(grains, rand) {
+    if (!grains.length) return []
+    const centre = grains.reduce((sum, g) => sum + g.x, 0) / grains.length
+    return grains
+        .filter(g => !g.cell[5])
+        // Outermost first, so they are out of the way of the ones behind them.
+        .sort((a, b) => Math.abs(b.x - centre) - Math.abs(a.x - centre))
+        .map(g => ({
+            cell: g.cell, x: g.x, y: g.y,
+            dir: g.x > centre ? 1 : g.x < centre ? -1 : rand() < 0.5 ? -1 : 1,
+            left: SPLASH.min + Math.floor(rand() * (SPLASH.max - SPLASH.min + 1)),
+            frames: SPLASH.frames,
+        }))
+}
+
+// Moves the thrown grains one frame on. Returns those still moving; once a grain's distance or
+// time is used up it is ordinary sand again.
+function stepSplash(grid, splash, columns) {
+    return splash.filter(g => {
+        // The game may have dropped the grain a row or two since the last frame.
+        const y = [g.y, g.y + 1, g.y + 2].find(row => grid[row] && grid[row][g.x] === g.cell)
+        if (y === undefined) return false
+        g.y = y
+        for (let i = 0; i < SPLASH.step && g.left > 0; i++) {
+            const next = g.x + g.dir
+            if (next < 0 || next >= columns) return false
+            if (grid[y][next] != null) break
+            grid[y][next] = g.cell
+            grid[y][g.x] = null
+            g.x = next
+            g.left--
+        }
+        return --g.frames > 0 && g.left > 0
+    })
+}
+
+function startClump(grains) {
+    for (const g of grains) g.cell.slides = CLUMP.slides
+}
+
+// Called before the game's own rule for a grain. Returns true to make it wait this turn.
+// A grain that has used up its slides turns static, so it can only fall straight down.
+function holdGrain(grid, x, y, rand) {
     const cell = grid[y] && grid[y][x]
-    if (!cell || cell[5] || chance <= 0 || rand() >= chance) return false
-    const left = x > 0 && grid[y][x - 1] == null
-    const right = x < columns - 1 && grid[y][x + 1] == null
-    if (!left && !right) return false
-    const dir = left && right ? (rand() < 0.5 ? -1 : 1) : left ? -1 : 1
-    grid[y][x + dir] = cell
-    grid[y][x] = null
-    return true
+    if (!cell || cell.slides === undefined || cell[5]) return false
+    const below = grid[y + 1]
+    if (!below || below[x] == null) return false // falling, or on the floor
+    if (below[x - 1] !== null && below[x + 1] !== null) return false // nowhere to slide
+    if (rand() < CLUMP.skip) {
+        cell[4] = 0 // the game's rule clears this; line checks need it cleared
+        return true
+    }
+    if (cell.slides > 0) cell.slides--
+    else cell[5] = true
+    return false
 }
 
 if (typeof module !== "undefined") {
     module.exports = {
-        LONG_PRESS_MS, SLOW_FACTOR, FAST_FACTOR, SCATTER,
-        createKeyState, keyDown, keyUp, releaseAll, speedMode, fallFactor, scatterChance, scatterGrain,
+        LONG_PRESS_MS, SLOW_FACTOR, FAST_FACTOR, SPLASH, CLUMP,
+        createKeyState, keyDown, keyUp, releaseAll, speedMode, fallFactor,
+        landedGrains, startSplash, stepSplash, startClump, holdGrain,
     }
 }
 
@@ -88,12 +148,12 @@ if (typeof module !== "undefined") {
 function GetManifest() {
     return {
         name: "Speed and Scatter",
-        description: "Hold up to slow the fall, tap up to spin, down to speed up. Faster means more scatter.",
+        description: "Hold up to slow the fall, tap up to spin, down to speed up. Fast blocks splash, slow ones clump.",
         author: "me",
         websiteURL: "https://github.com/pearstopher/sandtris-sandiloader",
         takeToWebsite: false,
         imageURL: "favicon.png",
-        modVersion: [1, 0, 0],
+        modVersion: [1, 1, 0],
         uuid: "c2d1f0a4-7a3e-4f6b-9b52-5e8a1d3c7f90",
     }
 }
@@ -104,8 +164,10 @@ function RegexCodePatches() {
         new RegexCodePatch(/keyIsDown\(UP_ARROW\)/, "(keyIsDown(UP_ARROW) && !window.speedScatterMod)"),
         // Scale the fall speed of the block.
         new RegexCodePatch(/this\.pos\.y \+= this\.grav/, "this.pos.y += this.grav * (window.speedScatterMod ? window.speedScatterMod.fall() : 1)"),
-        // Let the mod scatter a grain before the normal sand rules.
-        new RegexCodePatch(/function updateLogic\((\w+), (\w+)\) \{/, "$&\n  if (window.speedScatterMod && window.speedScatterMod.scatter($1, $2)) { return }"),
+        // Let the mod hold back a clumping grain before the normal sand rules.
+        new RegexCodePatch(/function updateLogic\((\w+), (\w+)\) \{/, "$&\n  if (window.speedScatterMod && window.speedScatterMod.hold($1, $2)) { return }"),
+        // Move splashing grains each frame, along with the rest of the sand.
+        new RegexCodePatch(/function updateGrid\(\) \{/, "$&\n  if (window.speedScatterMod) window.speedScatterMod.tick()"),
     ]
 }
 
@@ -120,9 +182,22 @@ function RunMod() {
         }
     })
     w.addEventListener("blur", () => releaseAll(state))
+    let splash = []
+    // A block lands when the game draws it into the sand grid.
+    const addBlock = w.AddBlock
+    w.AddBlock = function (pixels, x, y, shape, ...rest) {
+        addBlock.call(this, pixels, x, y, shape, ...rest)
+        if (pixels !== w.grid) return
+        const landed = mode()
+        if (landed === "normal") return
+        const grains = landedGrains(w.grid, x, y, shape)
+        if (landed === "fast") splash = splash.concat(startSplash(grains, Math.random))
+        else startClump(grains)
+    }
     w.speedScatterMod = {
         fall: () => fallFactor(mode()),
-        scatter: (x, y) => scatterGrain(w.grid, x, y, w.columns, scatterChance(mode()), Math.random),
+        hold: (x, y) => holdGrain(w.grid, x, y, Math.random),
+        tick: () => { splash = stepSplash(w.grid, splash, w.columns) },
         mode,
     }
     console.log("[speed-scatter] loaded; long press =", LONG_PRESS_MS, "ms")

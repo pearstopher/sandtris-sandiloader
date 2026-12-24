@@ -3,10 +3,10 @@
     "file": "mods/speed-scatter.js",
     "uuid": "c2d1f0a4-7a3e-4f6b-9b52-5e8a1d3c7f90",
     "name": "Speed and Scatter",
-    "description": "Hold Up to slow the fall, tap Up to spin, Down to speed up. Faster means more scatter.",
+    "description": "Hold Up to slow the fall, tap Up to spin, Down to speed up. Fast blocks splash, slow ones clump.",
     "version": [
       1,
-      0,
+      1,
       0
     ]
   },
