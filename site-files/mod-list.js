@@ -29,7 +29,7 @@
 
     // ---- The page ----
     const list = document.getElementById("modlist")
-    let catalog = []
+    let catalog = null // until it loads, a default mod can't be told from an added one
     let busy = false
 
     const installed = () => JSON.parse(localStorage.getItem("mods")) || []
@@ -87,6 +87,7 @@
     })
 
     function render() {
+        if (!catalog) return
         list.textContent = ""
         for (const row of buildRows(catalog, installed())) {
             const item = make("div", "display:flex;align-items:center;gap:8px;background:#2e2e2e;border-radius:5px;padding:8px;margin:6px 0;text-align:left;")
@@ -128,6 +129,14 @@
     list.after(linkRow)
     document.querySelector("#modpage .refreshWarning").style.display = "none"
     window.addEventListener("modschanged", render)
+    // Another tab changed the mods. The loader here still holds the old list, so start over
+    // to match it; never in the middle of a game.
+    window.addEventListener("storage", e => {
+        if (e.key !== "mods") return
+        render()
+        if (window.startScreen && window.startScreen.open) apply(false)
+        else if (window.modMenuPage && window.modMenuPage.open) apply(true)
+    })
 
     // Bring saved copies of default mods up to date, keeping each on or off.
     async function updateOutdated() {
@@ -150,5 +159,5 @@
     fetch("mod-catalog.json", { cache: "no-cache" })
         .then(response => response.json())
         .then(items => { catalog = items; render(); updateOutdated() })
-        .catch(err => { console.warn(err); render() })
+        .catch(err => { console.warn(err); catalog = []; render() })
 })()
