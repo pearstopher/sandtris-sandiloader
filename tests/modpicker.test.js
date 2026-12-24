@@ -33,3 +33,14 @@ test("updating the list leaves it open to further adds (#33)", () => {
   api.updateData();
   assert.strictEqual(api.interalApi.mods.length, 2);
 });
+
+test("the list has every default mod, then link-added ones which alone can be deleted (#50)", () => {
+  const { buildRows } = require("../site-files/mod-list.js");
+  const items = [{ uuid: "a", name: "A", version: [1, 1, 0] }, { uuid: "b", name: "B" }];
+  const rows = buildRows(items, [null, { uuid: "a", enabled: true, version: [1, 0, 0] }, { uuid: "z", name: "Z", enabled: false }]);
+  assert.deepStrictEqual(rows.map((r) => [r.name, r.on, r.custom, r.outdated]), [
+    ["A", true, false, true],
+    ["B", false, false, false],
+    ["Z", false, true, false],
+  ]);
+});

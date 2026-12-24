@@ -29,14 +29,6 @@ test("updateData keeps interalApi.mods in sync after filtering (#9)", () => {
   assert.deepStrictEqual(interalApi.interalApi.mods, [1]);
 });
 
-test("delete handler reads the current list so the last mod can be removed (#9)", () => {
-  const p = forFile("loader/addModEl.js");
-  const patched = applyPatch(`const interalApi={mods:[]}; let {mods}=interalApi; function del(mod){ ${p.find}; return modIndex }`, p);
-  const fn = new Function(patched + "; return {interalApi, del}")();
-  fn.interalApi.mods = [{ uuid: "a" }, { uuid: "b" }];
-  assert.strictEqual(fn.del({ uuid: "b" }), 1);
-});
-
 test("dev mode is off unless 'dev' is set (#9)", () => {
   const p = forFile("loader/isdev.js");
   const src = `const isDev = ${p.find};`;

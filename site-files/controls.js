@@ -27,12 +27,6 @@
         return div
     }
 
-    function changeMods(change) {
-        const mods = JSON.parse(localStorage.getItem("mods")) || []
-        localStorage.setItem("mods", JSON.stringify(change(mods.filter(Boolean))))
-        location.reload()
-    }
-
     // Pause and restart (#39). `paused`, `gameOver` and the screens are the game's own globals.
     const inGame = () => window.startScreen && !window.startScreen.open && !window.gameOver
 
@@ -60,18 +54,12 @@
     })
 
     const note = document.createElement("p")
-    note.textContent = "If a mod breaks the game, disable all, or add ?disable-mods to the address."
+    note.textContent = "If a mod breaks the game, add ?disable-mods to the address."
 
     const fullscreen = button("bluebutton", "Fullscreen", () => {
         if (document.fullscreenElement) document.exitFullscreen()
         else document.documentElement.requestFullscreen()
     })
-    const disable = button("bluebutton", "Disable all", () =>
-        changeMods(mods => mods.map(m => ({ ...m, enabled: false }))))
-    const remove = button("redbutton", "Delete all", async () => {
-        if (await Dialogs.confirm("Delete all mods?")) changeMods(() => [])
-    })
-
     // Mute (#46): p5's master volume, so the sliders' own volumes are untouched and come back on unmute.
     let muted = Mute.load(localStorage)
     const applyMute = () => {
@@ -89,5 +77,5 @@
     }, 200)
     applyMute()
 
-    sidebar.prepend(section("GAME", pause, restart, muteButton, fullscreen), section("MODS", disable, remove, note))
+    sidebar.prepend(section("GAME", pause, restart, muteButton, fullscreen, note))
 })()

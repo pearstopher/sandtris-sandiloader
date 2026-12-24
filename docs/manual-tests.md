@@ -30,11 +30,13 @@ Results:
 3. Finish a game and press share: the message appears in the page.
 4. At no point does the browser show its own popup.
 
-## Mod list (#33)
-1. Open Mods, then Add Mod: a list appears in the page with four mods.
-2. Add Speed and Scatter and Custom Shapes: each is marked Added.
-3. Press Reload to apply: both are in the mod list and take effect.
-4. Paste a mod link into the box and press Add link: it is added.
+## Mod list (#33, #50)
+This replaces older steps below that mention Add Mod, a checkbox, delete-all or disable-all.
+1. Press Mods: four default mods are listed, each with an On/Off button, no pictures, no Delete.
+2. Switch two on, press Reload to apply: both take effect and still show On.
+3. Paste a mod link and press Add link: it appears with On and a Delete button.
+4. Delete it, reload: it is gone. The default mods remain.
+5. Each mod's text fits its box without its own scrollbar.
 
 ## Credits sidebar (#34)
 1. The left sidebar says Credits and shows no ads.
@@ -43,7 +45,7 @@ Results:
 ## Sidebar, scrolling and Discord (#38)
 1. There is no header above the game and no Discord link.
 2. Shrink the window until it can scroll, then play: the arrow keys do not scroll.
-3. Fullscreen, Disable all and Delete all work from the left sidebar.
+3. Fullscreen works from the left sidebar.
 4. Open the address with ?disable-mods: every mod is switched off.
 
 ## Pause and restart (#39)

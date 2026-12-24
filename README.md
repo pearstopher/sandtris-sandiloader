@@ -13,18 +13,18 @@ Sandtris is Tetris where landed blocks turn into sand that piles up and slides. 
 1. Open the page and press Start.
 2. Left and right arrows move the block. Up spins it. Down makes it fall faster.
 3. P (or the Pause button in the left sidebar) pauses. Restart asks first, then begins a new game.
-4. The left sidebar also has Fullscreen, the mod controls and the credits.
+4. The left sidebar also has Mute, Fullscreen and the credits.
 
 ## Mods
 
-Mods change the game. Open **Mods** in the left sidebar, then **Add Mod**.
+Mods change the game. Press **Mods** on the start screen to see the list.
 
-- Pick a mod from the list. Mods you already have are marked Added.
-- Or paste a mod link into the box and press **Add link**.
-- Press **Reload to apply** when you're done. Mods are kept between visits.
-- You can switch all mods off or delete them (all of them, if you like) from the same sidebar. Opening the address with `?disable-mods` starts the game with every mod off.
+- Each mod has one button showing **On** or **Off**. Click it to switch.
+- To use a mod from elsewhere, paste its link into the box and press **Add link**. It appears in your list only, with a **Delete** button.
+- Press **Reload to apply** when you're done. Your choices are kept between visits.
+- If a mod breaks the game, open the address with `?disable-mods` to start with every mod off.
 
-Mods in the list:
+Default mods:
 
 - **Speed and Scatter**: Up and Down arrows change how fast blocks fall. A quick tap of Up still spins the block (when you let go). Holding Up slows the fall and does not spin. Holding Down speeds it up. The faster the fall, the more the sand scatters sideways.
 - **Custom Shapes**: adds a Shapes button. Click cells on a 4x4 grid to draw a shape of any size (1 to 16 squares), then Save. Your shapes turn up among the normal ones and can be removed from the same dialog.
