@@ -155,11 +155,11 @@ Test on the live site after `npm run deploy`. Remove any test scores afterwards.
 6. With More Colors also added, Custom Colors' choice is what you see.
 7. Delete Custom Colors, Reload: the original four colors are back.
 
-## Mute button (#46)
-1. Start a game with music playing. Press Mute in the left sidebar: music and effects stop, the button says Unmute.
-2. Press Unmute: music and effects come back at the volumes the sliders show.
-3. Mute, then reload the page: it is still muted and the button says Unmute.
-4. After pressing the button, space and arrows do not press it again.
+## Mute button removed, leaderboard title (#70)
+1. The left sidebar has Pause, Restart, Fullscreen and Disable mods, but no Mute button.
+2. In the browser console run `localStorage.setItem("sandtris-muted","1")`, reload: music and effects play normally, and the key is gone from localStorage.
+3. The MUS and SFX sliders still change the music and effect volumes.
+4. The right-hand panel shows LEADERBOARD above the Yours / All time / Weekly tabs, and the tabs and the list still fit on screen.
 
 ## Mod attribution (#60)
 1. Open the Mods screen. Static Powder and More Colors say "By minidogg" with a link to the Sandiloader repo.

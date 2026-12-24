@@ -13,7 +13,7 @@ Sandtris is Tetris where landed blocks turn into sand that piles up and slides. 
 1. Open the page and press Start.
 2. Left and right arrows move the block. Up spins it. Down makes it fall faster.
 3. P (or the Pause button in the left sidebar) pauses. Restart asks first, then begins a new game.
-4. The left sidebar also has Mute, Fullscreen and the credits.
+4. The left sidebar also has Fullscreen and the credits.
 
 ## Mods
 

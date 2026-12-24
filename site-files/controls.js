@@ -65,22 +65,8 @@
         if (document.fullscreenElement) document.exitFullscreen()
         else document.documentElement.requestFullscreen()
     })
-    // Mute (#46): p5's master volume, so the sliders' own volumes are untouched and come back on unmute.
-    let muted = Mute.load(localStorage)
-    const applyMute = () => {
-        if (typeof window.masterVolume === "function") window.masterVolume(Mute.masterVolume(muted))
-        muteButton.textContent = muted ? "Unmute" : "Mute"
-    }
-    const muteButton = button("bluebutton", "Mute", () => {
-        muted = !muted
-        Mute.save(localStorage, muted)
-        applyMute()
-    })
-    // The sound library may not be ready yet at load; apply the saved choice once it is.
-    const waitForSound = setInterval(() => {
-        if (typeof window.masterVolume === "function") { clearInterval(waitForSound); applyMute() }
-    }, 200)
-    applyMute()
+    // The old Mute button (#46) is gone (#70); forget its saved choice so nobody stays muted by it.
+    try { localStorage.removeItem("sandtris-muted") } catch (e) { /* storage unavailable */ }
 
-    sidebar.prepend(section("GAME", pause, restart, muteButton, fullscreen, disable))
+    sidebar.prepend(section("GAME", pause, restart, fullscreen, disable))
 })()

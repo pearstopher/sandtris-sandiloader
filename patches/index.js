@@ -37,14 +37,14 @@ module.exports = [
   {
     file: "main.html",
     find: "Weekly Leaderboard",
-    replace: '<div id="top10-tabs"></div>',
-    description: "Leaderboard heading becomes the Yours / Everyone tabs, filled in by top10.js (#10, #15)",
+    replace: '<div id="top10-title">LEADERBOARD</div>\n      <div id="top10-tabs"></div>',
+    description: "Leaderboard heading becomes a LEADERBOARD title over the Yours / All time / Weekly tabs, filled in by top10.js (#10, #15, #70)",
   },
   {
     file: "style.css",
     find: "#leaderboard-list{",
     replace:
-      "#top10-tabs button{\n  margin: 0 2px 8px;\n  padding: 5px;\n}\n\n#shared-list, #weekly-list{\n  height: 550px;\n}\n\n#shared-list p, #weekly-list p, #shared-form p{\n  font-size: 12px;\n  line-height: 1.6;\n}\n\n#shared-form input{\n  width: 170px;\n  margin-bottom: 6px;\n}\n\n#leaderboard-list{",
+      "#top10-title{\n  margin-bottom: 8px;\n}\n\n#top10-tabs button{\n  margin: 0 2px 8px;\n  padding: 5px;\n}\n\n#shared-list, #weekly-list{\n  height: 550px;\n}\n\n#shared-list p, #weekly-list p, #shared-form p{\n  font-size: 12px;\n  line-height: 1.6;\n}\n\n#shared-form input{\n  width: 170px;\n  margin-bottom: 6px;\n}\n\n#leaderboard-list{",
     description: "Style the shared top 10 and its name form (#15)",
   },
   {
@@ -266,7 +266,7 @@ module.exports = [
   {
     file: "main.html",
     find: "<script src=\"top10.js\"></script>",
-    replace: "<script src=\"mute.js\"></script>\n\t<script src=\"controls.js\"></script>\n\t<script src=\"top10.js\"></script>",
+    replace: "<script src=\"controls.js\"></script>\n\t<script src=\"top10.js\"></script>",
     description: "Sidebar controls; loaded before any mod (#38)",
   },
   {
