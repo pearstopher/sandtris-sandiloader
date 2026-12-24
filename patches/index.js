@@ -277,7 +277,7 @@ module.exports = [
   {
     file: "style.css",
     find: ".ad{",
-    replace: ".sidebarSection{\n  margin-bottom: 20px;\n}\n\n.sidebarButton{\n  display: block;\n  width: 170px;\n  margin: 14px auto 0;\n}\n\n.credits p{\n  font-size: 12px;\n  margin: 12px 4px;\n  line-height: 1.8;\n}\n\n.ad{",
+    replace: ".sidebarSection{\n  margin-bottom: 12px;\n}\n\n.sidebarButton{\n  display: block;\n  width: 170px;\n  margin: 10px auto 0;\n  padding: 5px;\n}\n\n.credits p{\n  font-size: 12px;\n  margin: 8px 4px;\n  line-height: 1.8;\n}\n\n.ad{",
     description: "Style the credits sidebar (#34)",
   },
   {

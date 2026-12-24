@@ -46,6 +46,11 @@ Results:
 3. Fullscreen, Disable all and Delete all work from the left sidebar.
 4. Open the address with ?disable-mods: every mod is switched off.
 
+## Pause and restart (#39)
+1. During a game, Pause pauses and Pause again (or Resume) continues.
+2. Restart asks first. No carries on; Yes starts a new game.
+3. After clicking either, space and arrows do not press the button again.
+
 ## Setup script (#1)
 1. Run `npm run setup`. Expect "Built build/site from 712ec35 ...".
 2. Run `npm run serve` and open http://localhost:8000/. The Sandiloader page loads.
