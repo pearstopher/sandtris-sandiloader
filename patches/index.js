@@ -273,4 +273,17 @@ module.exports = [
     replace: "Object.freeze([...mods])",
     description: "Lock a copy of the mod list, so more mods can be added without a refresh (#33)",
   },
+  {
+    file: "main.html",
+    find: '<div class="adsbox">',
+    until: '<div id="cnv">',
+    replace: "<div class=\"adsbox credits\">CREDITS<p>Sandtris<br><a href=\"https://sandtris.com\" target=\"_blank\" rel=\"noopener\">by Franco Miranda</a></p><p>Mod loader<br><a href=\"https://github.com/minidogg/sandtris-sandiloader\" target=\"_blank\" rel=\"noopener\">Sandiloader by minidogg</a></p><p>This version<br><a href=\"https://github.com/pearstopher\" target=\"_blank\" rel=\"noopener\">pearstopher on GitHub</a></p></div>\n\n\t\t\t<div id=\"cnv\">",
+    description: "Credits in place of the ad sidebar (#34)",
+  },
+  {
+    file: "style.css",
+    find: ".ad{",
+    replace: ".credits p{\n  font-size: 12px;\n  margin: 24px 4px;\n  line-height: 1.8;\n}\n\n.ad{",
+    description: "Style the credits sidebar (#34)",
+  },
 ];

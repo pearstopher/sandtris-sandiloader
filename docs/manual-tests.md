@@ -2,6 +2,8 @@
 
 Serve the game over HTTP (`npm run serve`, then open http://localhost:8000/, not main.html) and keep the browser console open. Each feature issue adds its own steps below.
 
+To add one of the listed mods: Mods, Add Mod, then Add next to its name, then Reload to apply. Where a step below says to add a mod by URL, the list does the same job.
+
 ## Reporting results
 
 Report each manual test like this, so the results can be checked against the logs:
@@ -33,6 +35,10 @@ Results:
 2. Add Speed and Scatter and Custom Shapes: each is marked Added.
 3. Press Reload to apply: both are in the mod list and take effect.
 4. Paste a mod link into the box and press Add link: it is added.
+
+## Credits sidebar (#34)
+1. The left sidebar says Credits and shows no ads.
+2. Each of the three links opens the right page in a new tab.
 
 ## Setup script (#1)
 1. Run `npm run setup`. Expect "Built build/site from 712ec35 ...".
