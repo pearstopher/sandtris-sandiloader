@@ -33,8 +33,34 @@
         location.reload()
     }
 
+    // Pause and restart (#39). `paused`, `gameOver` and the screens are the game's own globals.
+    const inGame = () => window.startScreen && !window.startScreen.open && !window.gameOver
+
+    function setPaused(value) {
+        if (value === window.paused) return
+        window.lpfilter.freq(value ? 200 : 10000)
+        window.paused = value
+        window.pauseScreen.open = value
+    }
+
+    const pause = button("greenbutton", "Pause", () => { if (inGame()) setPaused(!window.paused) })
+    const restart = button("redbutton", "Restart", async () => {
+        if (!window.startScreen || window.startScreen.open) return
+        if (inGame()) {
+            const wasPaused = window.paused
+            setPaused(true)
+            if (!await Dialogs.confirm("Restart? This game's score is lost.")) return setPaused(wasPaused)
+        }
+        setPaused(false)
+        window.gameoverScreen.open = false
+        window.gameMusic.stop()
+        window.fullLine = false
+        window.cleartime = 0
+        window.startGame()
+    })
+
     const note = document.createElement("p")
-    note.textContent = "Mods are a work in progress. If one breaks the game, disable them all, or add ?disable-mods to the address."
+    note.textContent = "If a mod breaks the game, disable all, or add ?disable-mods to the address."
 
     const fullscreen = button("bluebutton", "Fullscreen", () => {
         if (document.fullscreenElement) document.exitFullscreen()
@@ -46,5 +72,5 @@
         if (await Dialogs.confirm("Delete all mods?")) changeMods(() => [])
     })
 
-    sidebar.prepend(section("SCREEN", fullscreen), section("MODS", disable, remove, note))
+    sidebar.prepend(section("GAME", pause, restart, fullscreen), section("MODS", disable, remove, note))
 })()
