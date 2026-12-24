@@ -1,10 +1,12 @@
 # Mod ideas
 
-Ideas for later. None has an issue yet, and none has been tried. Rainbow and sparkle blocks are tracked in #62.
+Ideas for later. None has an issue yet, and none has been tried.
 
 ## Special blocks
 | Idea | What it does | Difficulty guess |
 |---|---|---|
+| Rainbow block | Takes the color of whatever it touches first. | |
+| Sparkle block | Just sparkles instead of taking a color, and counts as any color if that would complete a line. | |
 | Bomb block | Now and then a block explodes on landing and clears the sand around it. | Easy |
 | Water sand | One color flows sideways like liquid until it finds its level. | Easy |
 | Acid block | Dissolves the sand it lands on, digging a hole. | Medium |
