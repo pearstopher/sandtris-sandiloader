@@ -154,6 +154,8 @@ Test on the live site after `npm run deploy`. Remove any test scores afterwards.
 5. Reload: the number and colors are kept.
 6. With More Colors also added, Custom Colors' choice is what you see.
 7. Delete Custom Colors, Reload: the original four colors are back.
+8. Pick white, gray, a pastel and a dark color (#90): new blocks and the next-block preview match the swatches (white is not red). Black shows as a very dark gray that is still visible.
+9. With Static Powder on too, white blocks stay white and a pastel is paler but still tinted.
 
 ## Mute button removed, leaderboard title (#70)
 1. The left sidebar has Pause, Restart, Fullscreen and Disable mods, but no Mute button.

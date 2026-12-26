@@ -1,11 +1,13 @@
 // Custom colors mod (#61).
-// The player picks 1 to 10 block colors. The game stores colors as hues only (blockHueOptions,
-// saturation and brightness are fixed), so each picked color is turned into its hue.
+// The player picks 1 to 10 block colors. The game stores colors as hues only (blockHueOptions)
+// and draws them all with one saturation and brightness, so this mod also keeps those two per
+// color and patches the game to use them (#90).
 // The choice is kept in localStorage under STORAGE_KEY as a list of "#rrggbb" strings.
 
 const STORAGE_KEY = "customColors"
 const MIN_COLORS = 1
 const MAX_COLORS = 10
+const MIN_BRIGHTNESS = 0.25 // black would vanish into the dark field
 const DEFAULT_COLORS = ["#66ff00", "#00aaff", "#ff0066", "#ffaa00"] // close to the game's own four
 
 // ---- Core logic (no browser needed, unit tested) ----
@@ -23,24 +25,20 @@ function validateColors(colors) {
     return null
 }
 
-// "#rrggbb" -> hue in whole degrees, 0 to 359. Grays have no hue and give 0 (red).
-function hexToHue(hex) {
+// "#rrggbb" -> { h: hue in degrees, 0 to 359, s: saturation 0 to 1, v: brightness 0 to 1 }.
+// Grays have no hue: h and s are 0.
+function hexToHsv(hex) {
     const r = parseInt(hex.slice(1, 3), 16) / 255
     const g = parseInt(hex.slice(3, 5), 16) / 255
     const b = parseInt(hex.slice(5, 7), 16) / 255
     const max = Math.max(r, g, b), min = Math.min(r, g, b)
     const d = max - min
-    if (d === 0) return 0
-    let h
-    if (max === r) h = ((g - b) / d) % 6
+    let h = 0
+    if (d === 0) h = 0
+    else if (max === r) h = ((g - b) / d) % 6
     else if (max === g) h = (b - r) / d + 2
     else h = (r - g) / d + 4
-    return Math.round(h * 60 + 360) % 360
-}
-
-// The game's color table for a list of picked colors.
-function toHues(colors) {
-    return colors.map(hexToHue)
+    return { h: Math.round(h * 60 + 360) % 360, s: max === 0 ? 0 : d / max, v: max }
 }
 
 function loadColors(storage) {
@@ -66,10 +64,14 @@ function resizeColors(colors, count) {
     return out
 }
 
-// Writes the hues into the game's table in place (the game keeps the same array).
+// Writes the hues into the game's table in place (the game keeps the same array), and the
+// saturation and brightness into the tables the code patches read.
 // Blocks that already exist keep a valid color index.
 function applyColors(game, colors) {
-    const hues = toHues(colors)
+    const hsv = colors.map(hexToHsv)
+    const hues = hsv.map(c => c.h)
+    game.customSaturations = hsv.map(c => c.s)
+    game.customBrightnesses = hsv.map(c => Math.max(c.v, MIN_BRIGHTNESS))
     if (Array.isArray(game.blockHueOptions)) {
         game.blockHueOptions.length = 0
         game.blockHueOptions.push(...hues)
@@ -86,7 +88,7 @@ function applyColors(game, colors) {
 if (typeof module !== "undefined") {
     module.exports = {
         STORAGE_KEY, MIN_COLORS, MAX_COLORS, DEFAULT_COLORS,
-        isHex, validateColors, hexToHue, toHues, loadColors, saveColors, resizeColors, applyColors,
+        MIN_BRIGHTNESS, isHex, validateColors, hexToHsv, loadColors, saveColors, resizeColors, applyColors,
     }
 }
 
@@ -100,14 +102,20 @@ function GetManifest() {
         websiteURL: "https://github.com/pearstopher",
         takeToWebsite: false,
         imageURL: "favicon.png",
-        modVersion: [1, 0, 1],
+        modVersion: [1, 1, 0],
         uuid: "a7f3d915-2c68-4e0b-b1d4-9c5e83a60f27",
     }
 }
 
 function RegexCodePatches() {
-    // The game picks the "different color" for the next block with a fixed % 4.
+    // The game picks the "different color" for the next block with a fixed % 4, and draws every
+    // color with saturation 0.9 and brightness 0.6 to 1 (the brick's shading). Until RunMod has
+    // filled the tables, the game's own values are used.
     return [
+        new RegexCodePatch(/0\.9 - isStatic \/ 3/,
+            "(window.customSaturations ? customSaturations[colorId] * (1 - isStatic / 2.7) : 0.9 - isStatic / 3)"),
+        new RegexCodePatch(/map\(theBrick\[pixelY\]\[pixelX\], 0, 2, 0\.6, 1\)/,
+            "(window.customBrightnesses ? customBrightnesses[colorId] : 1) * $&"),
         new RegexCodePatch(/\(nextBlock\.col \+ 1\) % 4/, "(nextBlock.col + 1) % blockHueOptions.length"),
     ]
 }
