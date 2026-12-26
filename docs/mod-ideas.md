@@ -34,6 +34,7 @@ Ideas for later. None has an issue yet, and none has been tried.
 | Zen mode | No game over; the bottom drains when the pile gets too high. (favourite pick) | |
 | Sprint | Clear a set number of lines as fast as possible. | |
 | Sand painting | No clearing or losing: pick colors, make pictures and save the image. | |
+| Speed control | Raise or lower how fast blocks fall, at any time during a game. | Easy |
 
 ## Looks and sounds
 | Idea | What it does | Difficulty guess |
